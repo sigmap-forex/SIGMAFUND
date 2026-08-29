@@ -1,0 +1,3512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Sigma Funded | User Panel</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#020611;
+  --panel:#07111f;
+  --panel2:#091728;
+  --border:#172943;
+  --blue:#2678ff;
+  --blue2:#4da3ff;
+  --text:#fff;
+  --muted:#71809a;
+  --green:#4ade80;
+  --red:#ff7180;
+  --yellow:#ffd75a;
+}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+.auth-screen{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  background:radial-gradient(circle at top,#0d2b66 0,#020611 45%);
+}
+
+.auth-box{
+  width:100%;
+  max-width:430px;
+  padding:30px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:24px;
+  box-shadow:0 30px 100px #000b;
+}
+
+.logo{
+  width:64px;
+  height:64px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:18px;
+  background:#0d2b66;
+  color:var(--blue2);
+  font-size:30px;
+  font-weight:900;
+}
+
+h1{text-align:center;margin-top:15px}
+.blue{color:var(--blue)}
+.sub{
+  color:var(--muted);
+  text-align:center;
+  font-size:13px;
+  margin-top:7px;
+}
+
+.auth-section h2{margin-top:25px}
+
+label{
+  display:block;
+  margin:17px 0 7px;
+  color:#a8b4c7;
+  font-size:13px;
+}
+
+input,select{
+  width:100%;
+  padding:13px;
+  border-radius:11px;
+  border:1px solid #203650;
+  background:#030a15;
+  color:#fff;
+  outline:none;
+}
+
+input:focus,select:focus{border-color:var(--blue)}
+
+.primary{
+  width:100%;
+  border:0;
+  padding:14px;
+  border-radius:12px;
+  margin-top:18px;
+  color:#fff;
+  font-weight:800;
+  background:linear-gradient(135deg,#1264ff,#1946c8);
+}
+
+.primary:disabled{
+  opacity:.6;
+  cursor:not-allowed;
+}
+
+.google{
+  width:100%;
+  padding:13px;
+  border-radius:12px;
+  margin-top:10px;
+  color:#fff;
+  background:#0b1729;
+  border:1px solid #243650;
+}
+
+.switch{
+  width:100%;
+  border:0;
+  background:none;
+  color:var(--blue2);
+  margin-top:18px;
+}
+
+.message{
+  padding:12px;
+  border-radius:10px;
+  margin-top:14px;
+  font-size:13px;
+  line-height:1.5;
+}
+
+.error{
+  background:#351017;
+  border:1px solid #722733;
+  color:#ff8c98;
+}
+
+.success{
+  background:#092c20;
+  border:1px solid #155c45;
+  color:#63e6bd;
+}
+
+.app{min-height:100vh}
+
+.sidebar{
+  width:245px;
+  min-height:100vh;
+  position:fixed;
+  left:0;
+  top:0;
+  padding:20px 14px;
+  background:#050c17;
+  border-right:1px solid var(--border);
+  z-index:50;
+}
+
+.brand{
+  padding:8px 10px 25px;
+  font-size:18px;
+  font-weight:900;
+}
+
+.brand span{color:var(--blue)}
+
+.nav{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+.nav button{
+  width:100%;
+  padding:13px;
+  border-radius:11px;
+  border:1px solid transparent;
+  background:transparent;
+  color:#8492a8;
+  text-align:left;
+}
+
+.nav button:hover,
+.nav button.active{
+  color:#fff;
+  background:#0b1b31;
+  border-color:#193963;
+}
+
+.logout{
+  margin-top:25px!important;
+  color:#ff7380!important;
+}
+
+.main{
+  margin-left:245px;
+  min-height:100vh;
+}
+
+.topbar{
+  height:70px;
+  padding:0 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#050c17;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:40;
+}
+
+.top-title{font-weight:900}
+.profile{color:var(--muted);font-size:12px}
+
+.mobile-menu{
+  display:none;
+  border:0;
+  background:#10213a;
+  color:#fff;
+  padding:9px 12px;
+  border-radius:8px;
+}
+
+.content{
+  max-width:1450px;
+  margin:auto;
+  padding:28px;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+}
+
+.card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:20px;
+}
+
+.stat-title{
+  color:var(--muted);
+  font-size:11px;
+  text-transform:uppercase;
+}
+
+.stat-value{
+  font-size:28px;
+  font-weight:900;
+  margin-top:9px;
+}
+
+.stat-small{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:6px;
+}
+
+.section{margin-top:25px}
+
+.section-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:15px;
+}
+
+.section-head h2{font-size:20px}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:16px;
+}
+
+.package{
+  position:relative;
+  overflow:hidden;
+  transition:.2s;
+}
+
+.package:hover{
+  border-color:#24529a;
+  transform:translateY(-2px);
+}
+
+.package h3{margin-bottom:8px}
+
+.price{
+  font-size:26px;
+  font-weight:900;
+  margin:15px 0;
+}
+
+.size{
+  color:var(--blue2);
+  font-weight:800;
+}
+
+.muted{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
+
+.btn{
+  border:0;
+  padding:9px 12px;
+  border-radius:9px;
+  color:#fff;
+  font-size:12px;
+  font-weight:700;
+}
+
+.btn-blue{background:#155ee8}
+.btn-green{background:#087d55}
+.btn-red{background:#a92d3a}
+.btn-dark{background:#14243a}
+
+.full-btn{
+  width:100%;
+  margin-top:15px;
+}
+
+.table-wrap{
+  overflow-x:auto;
+  border:1px solid var(--border);
+  border-radius:18px;
+  background:var(--panel);
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:700px;
+}
+
+th,td{
+  padding:13px;
+  border-bottom:1px solid #14243a;
+  text-align:left;
+  font-size:12px;
+}
+
+th{
+  color:var(--muted);
+  font-size:10px;
+  text-transform:uppercase;
+}
+
+.badge{
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:10px;
+  font-weight:800;
+}
+
+.pending{
+  background:#3b2d08;
+  color:var(--yellow);
+}
+
+.approved,.active{
+  background:#092c20;
+  color:var(--green);
+}
+
+.rejected,.blocked{
+  background:#351017;
+  color:var(--red);
+}
+
+.payment-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+
+.qr-box{text-align:center}
+
+.qr-box img{
+  width:220px;
+  height:220px;
+  object-fit:contain;
+  background:#fff;
+  border-radius:12px;
+  padding:8px;
+  margin:15px auto;
+  display:block;
+}
+
+.payment-item{
+  padding:14px;
+  margin-top:10px;
+  background:#030a15;
+  border:1px solid #203650;
+  border-radius:12px;
+}
+
+.payment-item strong{
+  display:block;
+  margin-bottom:5px;
+}
+
+.copy{
+  float:right;
+  border:0;
+  background:#14243a;
+  color:#fff;
+  padding:5px 8px;
+  border-radius:6px;
+  font-size:10px;
+}
+
+.credential{
+  margin-top:15px;
+  padding:15px;
+  border-radius:13px;
+  background:#030a15;
+  border:1px solid #203650;
+}
+
+.credential-row{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding:9px 0;
+  border-bottom:1px solid #172943;
+}
+
+.credential-row:last-child{border-bottom:0}
+
+.credential-label{color:var(--muted)}
+
+.credential-value{
+  word-break:break-all;
+  text-align:right;
+}
+
+.empty{
+  text-align:center;
+  padding:30px;
+  color:var(--muted);
+}
+
+.modal{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:#000b;
+}
+
+.modal-box{
+  width:100%;
+  max-width:470px;
+  max-height:90vh;
+  overflow:auto;
+  padding:24px;
+  border-radius:20px;
+  background:var(--panel);
+  border:1px solid #203958;
+}
+
+.modal-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:15px;
+}
+
+.close{
+  width:32px;
+  height:32px;
+  border:0;
+  border-radius:8px;
+  background:#17243a;
+  color:#fff;
+}
+
+@media(max-width:1050px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:750px){
+
+  .sidebar{
+    transform:translateX(-100%);
+    transition:.25s;
+  }
+
+  .sidebar.open{transform:translateX(0)}
+
+  .main{margin-left:0}
+
+  .mobile-menu{display:block}
+
+  .profile{display:none}
+
+  .content{padding:18px}
+
+  .stats{grid-template-columns:1fr}
+
+  .payment-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     AUTH SCREEN
+===================================================== -->
+
+<div id="authScreen" class="auth-screen">
+
+  <div class="auth-box">
+
+    <div class="logo">Σ</div>
+
+    <h1>SIGMA <span class="blue">FUNDED</span></h1>
+
+    <div class="sub">
+      Professional Funded Trading Platform
+    </div>
+
+    <!-- LOGIN -->
+
+    <div id="loginSection" class="auth-section">
+
+      <h2>Welcome Back</h2>
+
+      <div class="sub" style="text-align:left">
+        Login to your account
+      </div>
+
+      <form id="loginForm">
+
+        <label>Email</label>
+        <input id="loginEmail" type="email" autocomplete="email" required>
+
+        <label>Password</label>
+        <input id="loginPassword" type="password" autocomplete="current-password" required>
+
+        <button id="loginBtn" class="primary" type="submit">
+          Login
+        </button>
+
+      </form>
+
+      <button id="googleBtn" class="google" type="button">
+        Continue with Google
+      </button>
+
+      <div id="loginMessage" class="message error hidden"></div>
+
+      <button id="goSignup" class="switch" type="button">
+        Create a new account
+      </button>
+
+    </div>
+
+    <!-- SIGNUP -->
+
+    <div id="signupSection" class="auth-section hidden">
+
+      <h2>Create Account</h2>
+
+      <div class="sub" style="text-align:left">
+        Create your Sigma Funded account
+      </div>
+
+      <form id="signupForm">
+
+        <label>Full Name</label>
+        <input id="signupName" type="text" required>
+
+        <label>Email</label>
+        <input id="signupEmail" type="email" autocomplete="email" required>
+
+        <label>Password</label>
+        <input id="signupPassword" type="password" minlength="6" required>
+
+        <button id="signupBtn" class="primary" type="submit">
+          Create Account
+        </button>
+
+      </form>
+
+      <div id="signupMessage" class="message hidden"></div>
+
+      <button id="goLogin" class="switch" type="button">
+        Already have an account? Login
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =====================================================
+     USER APP
+===================================================== -->
+
+<div id="app" class="app hidden">
+
+  <aside id="sidebar" class="sidebar">
+
+    <div class="brand">
+      SIGMA <span>FUNDED</span>
+
+      <div class="muted" style="margin-top:5px">
+        USER PANEL
+      </div>
+    </div>
+
+    <nav class="nav">
+
+      <button class="active" data-page="dashboard">
+        📊 Dashboard
+      </button>
+
+      <button data-page="packages">
+        📦 Funded Accounts
+      </button>
+
+      <button data-page="deposit">
+        💳 Deposit
+      </button>
+
+      <button data-page="deposits">
+        🧾 Deposit History
+      </button>
+
+      <button data-page="withdraw">
+        💸 Withdraw
+      </button>
+
+      <button data-page="withdrawals">
+        📋 Withdrawal History
+      </button>
+
+      <button data-page="accounts">
+        🔑 My Accounts
+      </button>
+
+      <button data-page="purchases">
+        🛒 Purchase History
+      </button>
+
+      <button id="logoutBtn" class="logout" type="button">
+        🚪 Logout
+      </button>
+
+    </nav>
+
+  </aside>
+
+
+  <div class="main">
+
+    <header class="topbar">
+
+      <button id="mobileMenu" class="mobile-menu" type="button">
+        ☰
+      </button>
+
+      <div id="pageTitle" class="top-title">
+        Dashboard
+      </div>
+
+      <div id="profileEmail" class="profile">
+        —
+      </div>
+
+    </header>
+
+
+    <main class="content">
+
+      <!-- DASHBOARD -->
+
+      <section id="page-dashboard" class="page">
+
+        <div class="section">
+
+          <div class="card">
+
+            <h2>
+              Welcome, <span id="welcomeName">Trader</span>
+            </h2>
+
+            <p class="muted" style="margin-top:7px">
+              Manage your Sigma Funded account from here.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="section">
+
+          <div class="stats">
+
+            <div class="card">
+              <div class="stat-title">Wallet Balance</div>
+
+              <div id="dashboardBalance" class="stat-value">
+                $0.00
+              </div>
+
+              <div class="stat-small">
+                Available balance
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="stat-title">My Accounts</div>
+
+              <div id="dashboardAccounts" class="stat-value">
+                0
+              </div>
+
+              <div class="stat-small">
+                Purchased funded accounts
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="stat-title">Pending Deposits</div>
+
+              <div id="dashboardDeposits" class="stat-value">
+                0
+              </div>
+
+              <div class="stat-small">
+                Waiting for approval
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="stat-title">Pending Withdrawals</div>
+
+              <div id="dashboardWithdrawals" class="stat-value">
+                0
+              </div>
+
+              <div class="stat-small">
+                Waiting for approval
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="section">
+
+          <div class="card">
+
+            <h3>Account Information</h3>
+
+            <div class="credential">
+
+              <div class="credential-row">
+                <span class="credential-label">Name</span>
+                <span id="accountName" class="credential-value">—</span>
+              </div>
+
+              <div class="credential-row">
+                <span class="credential-label">Email</span>
+                <span id="accountEmail" class="credential-value">—</span>
+              </div>
+
+              <div class="credential-row">
+                <span class="credential-label">User ID</span>
+                <span id="accountUid" class="credential-value">—</span>
+              </div>
+
+              <div class="credential-row">
+                <span class="credential-label">Status</span>
+                <span id="accountStatus" class="credential-value">Active</span>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- PACKAGES -->
+
+      <section id="page-packages" class="page hidden">
+
+        <div class="section-head">
+
+          <h2>Funded Accounts</h2>
+
+          <button class="btn btn-blue" onclick="loadPackages()">
+            ↻ Refresh
+          </button>
+
+        </div>
+
+        <div id="packagesGrid" class="grid">
+          <div class="card">Loading packages...</div>
+        </div>
+
+      </section>
+
+
+      <!-- DEPOSIT -->
+
+      <section id="page-deposit" class="page hidden">
+
+        <div class="section-head">
+          <h2>Add Funds</h2>
+        </div>
+
+        <div class="payment-grid">
+
+          <div class="card">
+
+            <h3>Payment Details</h3>
+
+            <div id="paymentDetails">
+              Loading payment settings...
+            </div>
+
+          </div>
+
+          <div class="card qr-box">
+
+            <h3>Payment QR</h3>
+
+            <div id="qrContainer">
+              <p class="muted">
+                QR code not configured.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="section">
+
+          <div class="card">
+
+            <h3>Submit Deposit Request</h3>
+
+            <form id="depositForm">
+
+              <label>Amount</label>
+
+              <input
+                id="depositAmount"
+                type="number"
+                min="1"
+                step="0.01"
+                required
+              >
+
+              <label>Payment Method</label>
+
+              <select id="depositMethod" required>
+                <option value="">Select method</option>
+                <option value="UPI">UPI</option>
+                <option value="Bkash">bKash</option>
+                <option value="Nagad">Nagad</option>
+                <option value="Rocket">Rocket</option>
+              </select>
+
+              <label>Transaction ID</label>
+
+              <input id="depositTxId" type="text" required>
+
+              <button id="depositBtn" class="primary" type="submit">
+                Submit Deposit Request
+              </button>
+
+            </form>
+
+            <div id="depositMessage" class="message hidden"></div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- DEPOSIT HISTORY -->
+
+      <section id="page-deposits" class="page hidden">
+
+        <div class="section-head">
+
+          <h2>Deposit History</h2>
+
+          <button class="btn btn-blue" onclick="loadDeposits()">
+            ↻ Refresh
+          </button>
+
+        </div>
+
+        <div class="table-wrap">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Amount</th>
+                <th>Method</th>
+                <th>Transaction ID</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+
+            <tbody id="depositsTable">
+              <tr>
+                <td colspan="5">Loading...</td>
+              </tr>
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </section>
+
+
+      <!-- WITHDRAW -->
+
+      <section id="page-withdraw" class="page hidden">
+
+        <div class="section-head">
+          <h2>Withdraw Funds</h2>
+        </div>
+
+        <div class="card">
+
+          <p class="muted">
+            Withdrawal requests are reviewed by the administrator.
+          </p>
+
+          <form id="withdrawForm">
+
+            <label>Amount</label>
+
+            <input
+              id="withdrawAmount"
+              type="number"
+              min="1"
+              step="0.01"
+              required
+            >
+
+            <label>Payment Method</label>
+
+            <select id="withdrawMethod" required>
+              <option value="">Select method</option>
+              <option value="UPI">UPI</option>
+              <option value="Bkash">bKash</option>
+              <option value="Nagad">Nagad</option>
+              <option value="Rocket">Rocket</option>
+            </select>
+
+            <label>Account / Wallet Number</label>
+
+            <input id="withdrawAccount" type="text" required>
+
+            <button id="withdrawBtn" class="primary" type="submit">
+              Submit Withdrawal
+            </button>
+
+          </form>
+
+          <div id="withdrawMessage" class="message hidden"></div>
+
+        </div>
+
+      </section>
+
+
+      <!-- WITHDRAW HISTORY -->
+
+      <section id="page-withdrawals" class="page hidden">
+
+        <div class="section-head">
+
+          <h2>Withdrawal History</h2>
+
+          <button class="btn btn-blue" onclick="loadWithdrawals()">
+            ↻ Refresh
+          </button>
+
+        </div>
+
+        <div class="table-wrap">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Amount</th>
+                <th>Method</th>
+                <th>Account</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+
+            <tbody id="withdrawalsTable">
+              <tr>
+                <td colspan="5">Loading...</td>
+              </tr>
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </section>
+
+
+      <!-- ACCOUNTS -->
+
+      <section id="page-accounts" class="page hidden">
+
+        <div class="section-head">
+
+          <h2>My Funded Accounts</h2>
+
+          <button class="btn btn-blue" onclick="loadAccounts()">
+            ↻ Refresh
+          </button>
+
+        </div>
+
+        <div id="accountsGrid" class="grid">
+          <div class="card">
+            Loading accounts...
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- PURCHASE HISTORY -->
+
+      <section id="page-purchases" class="page hidden">
+
+        <div class="section-head">
+
+          <h2>Purchase History</h2>
+
+          <button class="btn btn-blue" onclick="loadPurchases()">
+            ↻ Refresh
+          </button>
+
+        </div>
+
+        <div class="table-wrap">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Package</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+
+            <tbody id="purchasesTable">
+              <tr>
+                <td colspan="4">Loading...</td>
+              </tr>
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+</div>
+
+
+<!-- =====================================================
+     PURCHASE MODAL
+===================================================== -->
+
+<div id="purchaseModal" class="modal hidden">
+
+  <div class="modal-box">
+
+    <div class="modal-head">
+
+      <h2>Buy Funded Account</h2>
+
+      <button
+        class="close"
+        type="button"
+        onclick="closeModal('purchaseModal')"
+      >
+        ×
+      </button>
+
+    </div>
+
+    <div id="purchaseInfo"></div>
+
+    <button
+      id="confirmPurchaseBtn"
+      class="primary"
+      type="button"
+    >
+      Confirm Purchase
+    </button>
+
+    <div id="purchaseMessage" class="message hidden"></div>
+
+  </div>
+
+</div>
+
+
+<script type="module">
+
+/* =====================================================
+   FIREBASE IMPORTS
+===================================================== */
+
+import {
+  initializeApp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  initializeAuth,
+  indexedDBLocalPersistence,
+  browserLocalPersistence,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut,
+  GoogleAuthProvider,
+  signInWithPopup
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc,
+  addDoc,
+  collection,
+  query,
+  where,
+  getDocs,
+  updateDoc,
+  orderBy,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+/* =====================================================
+   FIREBASE CONFIG
+===================================================== */
+
+const firebaseConfig = {
+
+  apiKey:
+  "AIzaSyCa-iaS-IsqQlMYPWpAKNMmAg9Ul16VrAw",
+
+  authDomain:
+  "sigma-4c125.firebaseapp.com",
+
+  projectId:
+  "sigma-4c125",
+
+  storageBucket:
+  "sigma-4c125.firebasestorage.app",
+
+  messagingSenderId:
+  "765145402601",
+
+  appId:
+  "1:765145402601:web:cf93403edc0abbd07b7478"
+
+};
+
+
+/* =====================================================
+   IMPORTANT:
+   USER HAS ITS OWN NAMED FIREBASE APP
+===================================================== */
+
+const userApp = initializeApp(
+  firebaseConfig,
+  "sigma-user-app"
+);
+
+
+/* =====================================================
+   USER AUTH
+===================================================== */
+
+const auth = initializeAuth(userApp, {
+
+  persistence: [
+    indexedDBLocalPersistence,
+    browserLocalPersistence
+  ]
+
+});
+
+
+/* =====================================================
+   FIRESTORE
+===================================================== */
+
+const db = getFirestore(userApp);
+
+
+/* =====================================================
+   GOOGLE
+===================================================== */
+
+const googleProvider =
+  new GoogleAuthProvider();
+
+
+/* =====================================================
+   GLOBAL STATE
+===================================================== */
+
+let currentUser = null;
+let currentUserData = null;
+let selectedPackage = null;
+
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const authScreen =
+  document.getElementById("authScreen");
+
+const app =
+  document.getElementById("app");
+
+const loginForm =
+  document.getElementById("loginForm");
+
+const signupForm =
+  document.getElementById("signupForm");
+
+const googleBtn =
+  document.getElementById("googleBtn");
+
+const logoutBtn =
+  document.getElementById("logoutBtn");
+
+const mobileMenu =
+  document.getElementById("mobileMenu");
+
+const sidebar =
+  document.getElementById("sidebar");
+
+
+/* =====================================================
+   LOGIN
+===================================================== */
+
+loginForm.addEventListener(
+  "submit",
+  async (e) => {
+
+    e.preventDefault();
+
+    const email =
+      document.getElementById("loginEmail")
+      .value
+      .trim();
+
+    const password =
+      document.getElementById("loginPassword")
+      .value;
+
+    const btn =
+      document.getElementById("loginBtn");
+
+    const message =
+      document.getElementById("loginMessage");
+
+    btn.disabled = true;
+    btn.textContent = "Logging in...";
+    message.classList.add("hidden");
+
+    try {
+
+      if(!email || !password){
+        throw new Error("Please enter your email and password.");
+      }
+
+      /* Prevent the login button from staying stuck forever if
+         Firebase/network does not return a response. */
+      const timeout = new Promise((_, reject) => {
+        setTimeout(() => {
+          reject(new Error("Login request timed out. Please check your internet connection and try again."));
+        }, 15000);
+      });
+
+      await Promise.race([
+        signInWithEmailAndPassword(auth, email, password),
+        timeout
+      ]);
+
+      /* onAuthStateChanged will open the dashboard. */
+
+    } catch(error) {
+
+      console.error("Login error:", error);
+
+      message.textContent =
+        getAuthError(error);
+
+      message.className = "message error";
+      message.classList.remove("hidden");
+
+    } finally {
+
+      /* Always unlock the button. */
+      btn.disabled = false;
+      btn.textContent = "Login";
+    }
+
+  }
+);
+
+
+/* =====================================================
+   SIGNUP
+===================================================== */
+
+signupForm.addEventListener(
+  "submit",
+  async (e) => {
+
+    e.preventDefault();
+
+    const name =
+      document.getElementById("signupName")
+      .value
+      .trim();
+
+    const email =
+      document.getElementById("signupEmail")
+      .value
+      .trim();
+
+    const password =
+      document.getElementById("signupPassword")
+      .value;
+
+    const btn =
+      document.getElementById("signupBtn");
+
+    const message =
+      document.getElementById("signupMessage");
+
+    btn.disabled = true;
+    btn.textContent = "Creating account...";
+
+    message.className =
+      "message hidden";
+
+    try {
+
+      const credential =
+        await createUserWithEmailAndPassword(
+          auth,
+          email,
+          password
+        );
+
+      const user =
+        credential.user;
+
+      await setDoc(
+        doc(db,"users",user.uid),
+        {
+          uid:user.uid,
+          name:name,
+          email:user.email,
+          role:"user",
+          status:"active",
+          balance:0,
+          createdAt:serverTimestamp()
+        },
+        {merge:true}
+      );
+
+    } catch(error) {
+
+      console.error(error);
+
+      message.textContent =
+        getAuthError(error);
+
+      message.className =
+        "message error";
+
+      btn.disabled = false;
+      btn.textContent =
+        "Create Account";
+    }
+
+  }
+);
+
+
+/* =====================================================
+   GOOGLE LOGIN
+===================================================== */
+
+googleBtn.addEventListener(
+  "click",
+  async () => {
+
+    googleBtn.disabled = true;
+    googleBtn.textContent =
+      "Connecting...";
+
+    try {
+
+      const result =
+        await signInWithPopup(
+          auth,
+          googleProvider
+        );
+
+      const user =
+        result.user;
+
+      const ref =
+        doc(db,"users",user.uid);
+
+      const snap =
+        await getDoc(ref);
+
+      if(!snap.exists()){
+
+        await setDoc(
+          ref,
+          {
+            uid:user.uid,
+            name:user.displayName || "User",
+            email:user.email,
+            role:"user",
+            status:"active",
+            balance:0,
+            createdAt:serverTimestamp()
+          }
+        );
+
+      }else{
+
+        const data = snap.data();
+
+        if(data.role === "admin"){
+
+          await signOut(auth);
+
+          throw new Error(
+            "This is an administrator account. Please use the Admin Panel."
+          );
+        }
+
+      }
+
+    }catch(error){
+
+      console.error(error);
+
+      const message =
+        document.getElementById("loginMessage");
+
+      message.textContent =
+        error.message ||
+        getAuthError(error);
+
+      message.className =
+        "message error";
+
+      googleBtn.disabled = false;
+
+      googleBtn.textContent =
+        "Continue with Google";
+    }
+
+  }
+);
+
+
+/* =====================================================
+   AUTH STATE
+===================================================== */
+
+onAuthStateChanged(
+  auth,
+  async (user) => {
+
+    if(!user){
+
+      currentUser = null;
+      currentUserData = null;
+
+      showAuth();
+
+      return;
+    }
+
+    try{
+
+      const ref =
+        doc(db,"users",user.uid);
+
+      const snap =
+        await getDoc(ref);
+
+      if(!snap.exists()){
+
+        await signOut(auth);
+
+        showAuth();
+
+        showLoginMessage(
+          "User profile was not found."
+        );
+
+        return;
+      }
+
+      const data =
+        snap.data();
+
+      /* ADMIN ACCOUNT BLOCK */
+
+      if(data.role === "admin"){
+
+        await signOut(auth);
+
+        showAuth();
+
+        showLoginMessage(
+          "This account belongs to the Admin Panel. Please use a separate user account."
+        );
+
+        return;
+      }
+
+      /* BLOCKED USER */
+
+      if(data.status === "blocked"){
+
+        await signOut(auth);
+
+        showAuth();
+
+        showLoginMessage(
+          "Your account has been blocked by the administrator."
+        );
+
+        return;
+      }
+      currentUser = user;
+      currentUserData = data;
+
+      // Open the panel immediately after authentication/profile validation.
+      // Secondary Firestore loaders must not block login.
+      showApp();
+      updateProfile(data);
+
+      Promise.resolve().then(() => loadUserData()).catch(error => {
+        console.error("Dashboard data loading error:", error);
+      });
+
+      Promise.resolve().then(() => loadPackages()).catch(error => {
+        console.error("Package loading error:", error);
+      });
+
+      Promise.resolve().then(() => loadAccounts()).catch(error => {
+        console.error("Account loading error:", error);
+      });
+
+    }catch(error){
+
+      console.error(
+        "Authentication error:",
+        error
+      );
+
+      showAuth();
+    }
+
+  }
+);
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+logoutBtn.addEventListener(
+  "click",
+  async () => {
+
+    try{
+
+      /*
+       * IMPORTANT:
+       * Only USER auth instance is signed out.
+       * Admin uses another named Auth instance.
+       */
+
+      await signOut(auth);
+
+      currentUser = null;
+      currentUserData = null;
+
+      showAuth();
+
+    }catch(error){
+
+      console.error(
+        "Logout error:",
+        error
+      );
+
+    }
+
+  }
+);
+
+
+/* =====================================================
+   AUTH UI
+===================================================== */
+
+function showAuth(){
+
+  authScreen.classList.remove("hidden");
+  app.classList.add("hidden");
+
+}
+
+
+function showApp(){
+
+  authScreen.classList.add("hidden");
+  app.classList.remove("hidden");
+
+}
+
+
+function showLoginMessage(text){
+
+  const box =
+    document.getElementById("loginMessage");
+
+  box.textContent = text;
+
+  box.className =
+    "message error";
+
+}
+
+
+function updateProfile(data){
+
+  const email =
+    data.email ||
+    currentUser?.email ||
+    "—";
+
+  document.getElementById(
+    "profileEmail"
+  ).textContent = email;
+
+  document.getElementById(
+    "welcomeName"
+  ).textContent =
+    data.name || "Trader";
+
+  document.getElementById(
+    "accountName"
+  ).textContent =
+    data.name || "—";
+
+  document.getElementById(
+    "accountEmail"
+  ).textContent =
+    email;
+
+  document.getElementById(
+    "accountUid"
+  ).textContent =
+    data.uid || currentUser?.uid || "—";
+
+  document.getElementById(
+    "accountStatus"
+  ).textContent =
+    data.status || "active";
+
+}
+
+
+/* =====================================================
+   LOGIN / SIGNUP SWITCH
+===================================================== */
+
+document.getElementById(
+  "goSignup"
+).addEventListener(
+  "click",
+  () => {
+
+    document.getElementById(
+      "loginSection"
+    ).classList.add("hidden");
+
+    document.getElementById(
+      "signupSection"
+    ).classList.remove("hidden");
+
+  }
+);
+
+
+document.getElementById(
+  "goLogin"
+).addEventListener(
+  "click",
+  () => {
+
+    document.getElementById(
+      "signupSection"
+    ).classList.add("hidden");
+
+    document.getElementById(
+      "loginSection"
+    ).classList.remove("hidden");
+
+  }
+);
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+const pageNames = {
+
+  dashboard:"Dashboard",
+  packages:"Funded Accounts",
+  deposit:"Deposit",
+  deposits:"Deposit History",
+  withdraw:"Withdraw",
+  withdrawals:"Withdrawal History",
+  accounts:"My Accounts",
+  purchases:"Purchase History"
+
+};
+
+
+document.querySelectorAll(
+  ".nav button[data-page]"
+).forEach(button => {
+
+  button.addEventListener(
+    "click",
+    () => {
+
+      openPage(
+        button.dataset.page
+      );
+
+      document
+        .querySelectorAll(
+          ".nav button[data-page]"
+        )
+        .forEach(btn =>
+          btn.classList.remove("active")
+        );
+
+      button.classList.add("active");
+
+      sidebar.classList.remove("open");
+
+    }
+  );
+
+});
+
+
+window.openPage = async function(page){
+
+  document
+    .querySelectorAll(".page")
+    .forEach(section =>
+      section.classList.add("hidden")
+    );
+
+  const target =
+    document.getElementById(
+      "page-" + page
+    );
+
+  if(target){
+    target.classList.remove("hidden");
+  }
+
+  document.getElementById(
+    "pageTitle"
+  ).textContent =
+    pageNames[page] || "Dashboard";
+
+  if(page === "packages")
+    await loadPackages();
+
+  if(page === "deposit")
+    await loadPaymentSettings();
+
+  if(page === "deposits")
+    await loadDeposits();
+
+  if(page === "withdrawals")
+    await loadWithdrawals();
+
+  if(page === "accounts")
+    await loadAccounts();
+
+  if(page === "purchases")
+    await loadPurchases();
+
+};
+
+
+/* =====================================================
+   MOBILE MENU
+===================================================== */
+
+mobileMenu.addEventListener(
+  "click",
+  () => {
+
+    sidebar.classList.toggle("open");
+
+  }
+);
+
+
+/* =====================================================
+   USER DATA
+===================================================== */
+
+window.loadUserData = async function(){
+
+  if(!currentUser) return;
+
+  const ref =
+    doc(db,"users",currentUser.uid);
+
+  const snap =
+    await getDoc(ref);
+
+  if(!snap.exists()) return;
+
+  currentUserData =
+    snap.data();
+
+  updateProfile(
+    currentUserData
+  );
+
+  const balance =
+    Number(
+      currentUserData.balance || 0
+    );
+
+  document.getElementById(
+    "dashboardBalance"
+  ).textContent =
+    "$" + balance.toFixed(2);
+
+  const deposits =
+    await getUserCollection(
+      "deposits"
+    );
+
+  const withdrawals =
+    await getUserCollection(
+      "withdrawals"
+    );
+
+  const accounts =
+    await getUserCollection(
+      "accounts"
+    );
+
+  document.getElementById(
+    "dashboardDeposits"
+  ).textContent =
+    deposits.filter(
+      x => x.status === "pending"
+    ).length;
+
+  document.getElementById(
+    "dashboardWithdrawals"
+  ).textContent =
+    withdrawals.filter(
+      x => x.status === "pending"
+    ).length;
+
+  document.getElementById(
+    "dashboardAccounts"
+  ).textContent =
+    accounts.length;
+
+};
+
+
+/* =====================================================
+   PACKAGES
+===================================================== */
+
+window.loadPackages = async function(){
+
+  const grid =
+    document.getElementById(
+      "packagesGrid"
+    );
+
+  grid.innerHTML =
+    '<div class="card">Loading packages...</div>';
+
+  try{
+
+    /*
+      The Admin Panel may save funded packages in one of the
+      supported package collections. We read all supported names
+      and merge them so packages created by Admin are visible here.
+    */
+    const collectionNames = [
+      "packages",
+      "fundedPackages",
+      "funded_accounts"
+    ];
+
+    const results = await Promise.allSettled(
+      collectionNames.map(
+        name => getDocs(collection(db,name))
+      )
+    );
+
+    const packageMap = new Map();
+
+    results.forEach((result,index) => {
+      if(result.status !== "fulfilled"){
+        console.warn(
+          "Could not read package collection:",
+          collectionNames[index],
+          result.reason
+        );
+        return;
+      }
+
+      result.value.forEach(docSnap => {
+        const data = docSnap.data() || {};
+
+        /*
+          If the Admin explicitly marks a package as hidden,
+          inactive or disabled, do not show it to users.
+          Normal Admin-created documents without these fields
+          remain visible.
+        */
+        const status = String(
+          data.status ?? "active"
+        ).toLowerCase();
+
+        if(
+          data.visible === false ||
+          data.active === false ||
+          status === "hidden" ||
+          status === "inactive" ||
+          status === "disabled"
+        ){
+          return;
+        }
+
+        const id = docSnap.id;
+
+        /* Prefer the first copy if the same document ID exists
+           in more than one supported collection. */
+        if(!packageMap.has(id)){
+          packageMap.set(id,{
+            id:id,
+            ...data
+          });
+        }
+      });
+    });
+
+    const packages = Array.from(
+      packageMap.values()
+    );
+
+    if(packages.length === 0){
+      grid.innerHTML =
+        '<div class="card empty">No funded accounts available.</div>';
+      return;
+    }
+
+    grid.innerHTML = "";
+
+    packages.forEach(data => {
+
+      const id = data.id;
+
+      const card =
+        document.createElement("div");
+
+      card.className =
+        "card package";
+
+      const size =
+        Number(
+          data.size ??
+          data.accountSize ??
+          data.account_size ??
+          0
+        );
+
+      const price =
+        Number(
+          data.price ??
+          data.packagePrice ??
+          0
+        );
+
+      const name =
+        data.name ||
+        data.packageName ||
+        data.title ||
+        "Funded Account";
+
+      const description =
+        data.description ||
+        data.details ||
+        "Professional funded trading challenge.";
+
+      card.innerHTML = `
+
+        <h3>
+          ${escapeHtml(name)}
+        </h3>
+
+        <div class="size">
+          Account Size:
+          $${size.toLocaleString()}
+        </div>
+
+        <div class="price">
+          $${price.toFixed(2)}
+        </div>
+
+        <p class="muted">
+          ${escapeHtml(description)}
+        </p>
+
+        <button
+          class="btn btn-blue full-btn"
+          data-buy="${escapeAttribute(id)}"
+          type="button"
+        >
+          Buy Now
+        </button>
+
+      `;
+
+      const buyButton =
+        card.querySelector(
+          "[data-buy]"
+        );
+
+      buyButton.addEventListener(
+        "click",
+        () => {
+          openPurchaseModal(
+            id,
+            data
+          );
+        }
+      );
+
+      grid.appendChild(card);
+    });
+
+  }catch(error){
+
+    console.error(
+      "Package loading error:",
+      error
+    );
+
+    grid.innerHTML =
+      '<div class="card empty">Unable to load funded accounts. Check Firestore rules and the Admin package collection.</div>';
+  }
+};
+
+
+/* =====================================================
+   PURCHASE MODAL
+===================================================== */
+
+function openPurchaseModal(id,data){
+
+  selectedPackage = {
+    id:id,
+    data:data
+  };
+
+  const size =
+    Number(
+      data.size ||
+      data.accountSize ||
+      0
+    );
+
+  const price =
+    Number(
+      data.price || 0
+    );
+
+  document.getElementById(
+    "purchaseInfo"
+  ).innerHTML = `
+
+    <div class="card">
+
+      <h3>
+        ${escapeHtml(
+          data.name ||
+          data.packageName ||
+          "Funded Account"
+        )}
+      </h3>
+
+      <div class="credential">
+
+        <div class="credential-row">
+          <span class="credential-label">
+            Account Size
+          </span>
+
+          <span class="credential-value">
+            $${size.toLocaleString()}
+          </span>
+        </div>
+
+        <div class="credential-row">
+          <span class="credential-label">
+            Price
+          </span>
+
+          <span class="credential-value">
+            $${price.toFixed(2)}
+          </span>
+        </div>
+
+        <div class="credential-row">
+          <span class="credential-label">
+            Wallet Balance
+          </span>
+
+          <span class="credential-value">
+            $${Number(
+              currentUserData?.balance || 0
+            ).toFixed(2)}
+          </span>
+        </div>
+
+      </div>
+
+    </div>
+
+  `;
+
+  document.getElementById(
+    "purchaseMessage"
+  ).className =
+    "message hidden";
+
+  document.getElementById(
+    "purchaseModal"
+  ).classList.remove("hidden");
+
+}
+
+
+window.closeModal = function(id){
+
+  document
+    .getElementById(id)
+    .classList.add("hidden");
+
+};
+
+
+document.getElementById(
+  "confirmPurchaseBtn"
+).addEventListener(
+  "click",
+  async () => {
+
+    if(!selectedPackage || !currentUser)
+      return;
+
+    const btn =
+      document.getElementById(
+        "confirmPurchaseBtn"
+      );
+
+    const message =
+      document.getElementById(
+        "purchaseMessage"
+      );
+
+    const data =
+      selectedPackage.data;
+
+    const price =
+      Number(data.price || 0);
+
+    const balance =
+      Number(
+        currentUserData?.balance || 0
+      );
+
+    if(price <= 0){
+
+      showBoxMessage(
+        message,
+        "Invalid package price.",
+        "error"
+      );
+
+      return;
+    }
+
+    if(balance < price){
+
+      showBoxMessage(
+        message,
+        "Insufficient wallet balance.",
+        "error"
+      );
+
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent =
+      "Processing...";
+
+    try{
+
+      const newBalance =
+        balance - price;
+
+      await updateDoc(
+        doc(
+          db,
+          "users",
+          currentUser.uid
+        ),
+        {
+          balance:newBalance
+        }
+      );
+
+      await addDoc(
+        collection(db,"purchases"),
+        {
+          userId:currentUser.uid,
+          userEmail:currentUser.email,
+          packageId:selectedPackage.id,
+          packageName:
+            data.name ||
+            data.packageName ||
+            "Funded Account",
+          accountSize:
+            Number(
+              data.size ||
+              data.accountSize ||
+              0
+            ),
+          price:price,
+          status:"pending",
+          createdAt:serverTimestamp()
+        }
+      );
+
+      currentUserData.balance =
+        newBalance;
+
+      updateProfile(
+        currentUserData
+      );
+
+      document.getElementById(
+        "dashboardBalance"
+      ).textContent =
+        "$" + newBalance.toFixed(2);
+
+      showBoxMessage(
+        message,
+        "Purchase request submitted successfully. The administrator will provide your funded account credentials.",
+        "success"
+      );
+
+      btn.textContent =
+        "Purchase Submitted";
+
+      await loadPurchases();
+
+    }catch(error){
+
+      console.error(error);
+
+      showBoxMessage(
+        message,
+        "Purchase failed. Please try again.",
+        "error"
+      );
+
+      btn.disabled = false;
+      btn.textContent =
+        "Confirm Purchase";
+    }
+
+  }
+);
+
+
+/* =====================================================
+   PAYMENT SETTINGS
+===================================================== */
+
+async function loadPaymentSettings(){
+
+  const details =
+    document.getElementById(
+      "paymentDetails"
+    );
+
+  const qr =
+    document.getElementById(
+      "qrContainer"
+    );
+
+  details.innerHTML =
+    "Loading payment settings...";
+
+  try{
+
+    const ref =
+      doc(db,"settings","payment");
+
+    const snap =
+      await getDoc(ref);
+
+    if(!snap.exists()){
+
+      details.innerHTML =
+        '<p class="muted">Payment settings are not configured yet.</p>';
+
+      qr.innerHTML =
+        '<p class="muted">QR code not configured.</p>';
+
+      return;
+    }
+
+    const data =
+      snap.data();
+
+    let html = "";
+
+    if(data.upiId){
+
+      html += paymentItem(
+        "UPI ID",
+        data.upiId
+      );
+
+    }
+
+    if(data.bkashNumber){
+
+      html += paymentItem(
+        "bKash",
+        data.bkashNumber
+      );
+
+    }
+
+    if(data.nagadNumber){
+
+      html += paymentItem(
+        "Nagad",
+        data.nagadNumber
+      );
+
+    }
+
+    if(data.rocketNumber){
+
+      html += paymentItem(
+        "Rocket",
+        data.rocketNumber
+      );
+
+    }
+
+    details.innerHTML =
+      html ||
+      '<p class="muted">No payment details configured.</p>';
+
+    if(data.qrUrl){
+
+      qr.innerHTML = `
+
+        <img
+          src="${escapeAttribute(data.qrUrl)}"
+          alt="Payment QR Code"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='block'"
+        >
+
+        <p
+          class="muted"
+          style="display:none"
+        >
+          QR image could not be loaded.
+        </p>
+
+      `;
+
+    }else{
+
+      qr.innerHTML =
+        '<p class="muted">QR code not configured.</p>';
+
+    }
+
+  }catch(error){
+
+    console.error(error);
+
+    details.innerHTML =
+      '<p class="muted">Unable to load payment settings.</p>';
+
+    qr.innerHTML =
+      '<p class="muted">Unable to load QR code.</p>';
+  }
+
+}
+
+
+function paymentItem(title,value){
+
+  return `
+
+    <div class="payment-item">
+
+      <strong>
+        ${escapeHtml(title)}
+      </strong>
+
+      <span>
+        ${escapeHtml(value)}
+      </span>
+
+      <button
+        class="copy"
+        type="button"
+        data-copy="${escapeAttribute(value)}"
+      >
+        Copy
+      </button>
+
+    </div>
+
+  `;
+
+}
+
+
+/* =====================================================
+   COPY BUTTONS
+===================================================== */
+
+document.addEventListener(
+  "click",
+  async e => {
+
+    const button =
+      e.target.closest(
+        "[data-copy]"
+      );
+
+    if(!button) return;
+
+    const value =
+      button.dataset.copy;
+
+    try{
+
+      await navigator.clipboard.writeText(
+        value
+      );
+
+      button.textContent =
+        "Copied";
+
+      setTimeout(
+        () => {
+          button.textContent =
+            "Copy";
+        },
+        1200
+      );
+
+    }catch(error){
+
+      console.error(error);
+
+    }
+
+  }
+);
+
+
+/* =====================================================
+   DEPOSIT
+===================================================== */
+
+document.getElementById(
+  "depositForm"
+).addEventListener(
+  "submit",
+  async e => {
+
+    e.preventDefault();
+
+    if(!currentUser) return;
+
+    const amount =
+      Number(
+        document.getElementById(
+          "depositAmount"
+        ).value
+      );
+
+    const method =
+      document.getElementById(
+        "depositMethod"
+      ).value;
+
+    const txId =
+      document.getElementById(
+        "depositTxId"
+      ).value
+      .trim();
+
+    const btn =
+      document.getElementById(
+        "depositBtn"
+      );
+
+    const message =
+      document.getElementById(
+        "depositMessage"
+      );
+
+    if(amount <= 0){
+
+      showBoxMessage(
+        message,
+        "Enter a valid amount.",
+        "error"
+      );
+
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent =
+      "Submitting...";
+
+    try{
+
+      await addDoc(
+        collection(db,"deposits"),
+        {
+          userId:currentUser.uid,
+          userEmail:currentUser.email,
+          amount:amount,
+          method:method,
+          transactionId:txId,
+          status:"pending",
+          createdAt:serverTimestamp()
+        }
+      );
+
+      document.getElementById(
+        "depositForm"
+      ).reset();
+
+      showBoxMessage(
+        message,
+        "Deposit request submitted successfully.",
+        "success"
+      );
+
+      await loadDeposits();
+      await loadUserData();
+
+    }catch(error){
+
+      console.error(error);
+
+      showBoxMessage(
+        message,
+        "Could not submit deposit request.",
+        "error"
+      );
+
+    }
+
+    btn.disabled = false;
+    btn.textContent =
+      "Submit Deposit Request";
+
+  }
+);
+
+
+/* =====================================================
+   DEPOSIT HISTORY
+===================================================== */
+
+window.loadDeposits = async function(){
+
+  const table =
+    document.getElementById(
+      "depositsTable"
+    );
+
+  if(!currentUser) return;
+
+  table.innerHTML =
+    '<tr><td colspan="5">Loading...</td></tr>';
+
+  try{
+
+    const items =
+      await getUserCollection(
+        "deposits"
+      );
+
+    if(items.length === 0){
+
+      table.innerHTML =
+        '<tr><td colspan="5" class="empty">No deposit history.</td></tr>';
+
+      return;
+    }
+
+    table.innerHTML = "";
+
+    items.sort(
+      (a,b) =>
+        timestampValue(b.createdAt) -
+        timestampValue(a.createdAt)
+    );
+
+    items.forEach(
+      item => {
+
+        const row =
+          document.createElement("tr");
+
+        row.innerHTML = `
+
+          <td>
+            $${Number(
+              item.amount || 0
+            ).toFixed(2)}
+          </td>
+
+          <td>
+            ${escapeHtml(
+              item.method || "-"
+            )}
+          </td>
+
+          <td>
+            ${escapeHtml(
+              item.transactionId || "-"
+            )}
+          </td>
+
+          <td>
+            ${statusBadge(
+              item.status
+            )}
+          </td>
+
+          <td>
+            ${formatDate(
+              item.createdAt
+            )}
+          </td>
+
+        `;
+
+        table.appendChild(row);
+
+      }
+    );
+
+  }catch(error){
+
+    console.error(error);
+
+    table.innerHTML =
+      '<tr><td colspan="5" class="empty">Unable to load deposit history.</td></tr>';
+
+  }
+
+};
+
+
+/* =====================================================
+   WITHDRAW
+===================================================== */
+
+document.getElementById(
+  "withdrawForm"
+).addEventListener(
+  "submit",
+  async e => {
+
+    e.preventDefault();
+
+    if(!currentUser) return;
+
+    const amount =
+      Number(
+        document.getElementById(
+          "withdrawAmount"
+        ).value
+      );
+
+    const method =
+      document.getElementById(
+        "withdrawMethod"
+      ).value;
+
+    const account =
+      document.getElementById(
+        "withdrawAccount"
+      ).value
+      .trim();
+
+    const balance =
+      Number(
+        currentUserData?.balance || 0
+      );
+
+    const btn =
+      document.getElementById(
+        "withdrawBtn"
+      );
+
+    const message =
+      document.getElementById(
+        "withdrawMessage"
+      );
+
+    if(amount <= 0){
+
+      showBoxMessage(
+        message,
+        "Enter a valid withdrawal amount.",
+        "error"
+      );
+
+      return;
+    }
+
+    if(amount > balance){
+
+      showBoxMessage(
+        message,
+        "Insufficient wallet balance.",
+        "error"
+      );
+
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent =
+      "Submitting...";
+
+    try{
+
+      await addDoc(
+        collection(db,"withdrawals"),
+        {
+          userId:currentUser.uid,
+          userEmail:currentUser.email,
+          amount:amount,
+          method:method,
+          account:account,
+          status:"pending",
+          createdAt:serverTimestamp()
+        }
+      );
+
+      document.getElementById(
+        "withdrawForm"
+      ).reset();
+
+      showBoxMessage(
+        message,
+        "Withdrawal request submitted successfully.",
+        "success"
+      );
+
+      await loadWithdrawals();
+      await loadUserData();
+
+    }catch(error){
+
+      console.error(error);
+
+      showBoxMessage(
+        message,
+        "Could not submit withdrawal request.",
+        "error"
+      );
+
+    }
+
+    btn.disabled = false;
+    btn.textContent =
+      "Submit Withdrawal";
+
+  }
+);
+
+
+/* =====================================================
+   WITHDRAW HISTORY
+===================================================== */
+
+window.loadWithdrawals = async function(){
+
+  const table =
+    document.getElementById(
+      "withdrawalsTable"
+    );
+
+  if(!currentUser) return;
+
+  table.innerHTML =
+    '<tr><td colspan="5">Loading...</td></tr>';
+
+  try{
+
+    const items =
+      await getUserCollection(
+        "withdrawals"
+      );
+
+    if(items.length === 0){
+
+      table.innerHTML =
+        '<tr><td colspan="5" class="empty">No withdrawal history.</td></tr>';
+
+      return;
+    }
+
+    table.innerHTML = "";
+
+    items.sort(
+      (a,b) =>
+        timestampValue(b.createdAt) -
+        timestampValue(a.createdAt)
+    );
+
+    items.forEach(
+      item => {
+
+        const row =
+          document.createElement("tr");
+
+        row.innerHTML = `
+
+          <td>
+            $${Number(
+              item.amount || 0
+            ).toFixed(2)}
+          </td>
+
+          <td>
+            ${escapeHtml(
+              item.method || "-"
+            )}
+          </td>
+
+          <td>
+            ${escapeHtml(
+              item.account || "-"
+            )}
+          </td>
+
+          <td>
+            ${statusBadge(
+              item.status
+            )}
+          </td>
+
+          <td>
+            ${formatDate(
+              item.createdAt
+            )}
+          </td>
+
+        `;
+
+        table.appendChild(row);
+
+      }
+    );
+
+  }catch(error){
+
+    console.error(error);
+
+    table.innerHTML =
+      '<tr><td colspan="5" class="empty">Unable to load withdrawal history.</td></tr>';
+
+  }
+
+};
+
+
+/* =====================================================
+   MY ACCOUNTS
+===================================================== */
+
+window.loadAccounts = async function(){
+  const grid = document.getElementById("accountsGrid");
+
+  if(!currentUser){
+    grid.innerHTML = '<div class="card empty">Please login to view your accounts.</div>';
+    return;
+  }
+
+  grid.innerHTML = '<div class="card">Loading accounts...</div>';
+
+  try{
+    /*
+      Admin panels can use different collection names depending on the
+      version of the panel. Read all supported account collections and
+      merge the results. A permission error in one collection must not
+      hide accounts that exist in another collection.
+    */
+    const collectionNames = [
+      "accounts",
+      "fundedAccounts",
+      "funded_accounts",
+      "userAccounts",
+      "user_accounts"
+    ];
+
+    const results = await Promise.allSettled(
+      collectionNames.map(async name => {
+        const q = query(
+          collection(db, name),
+          where("userId", "==", currentUser.uid)
+        );
+        const snap = await getDocs(q);
+        return snap.docs.map(d => ({
+          id: d.id,
+          sourceCollection: name,
+          ...d.data()
+        }));
+      })
+    );
+
+    // Some Admin Panel versions attach credentials directly to an
+    // approved purchase document instead of creating an accounts document.
+    let purchaseAccounts = [];
+
+    try {
+      const purchaseQuery = query(
+        collection(db, "purchases"),
+        where("userId", "==", currentUser.uid)
+      );
+
+      const purchaseSnap = await getDocs(purchaseQuery);
+
+      purchaseAccounts = purchaseSnap.docs
+        .map(d => ({
+          id: d.id,
+          sourceCollection: "purchases",
+          ...d.data()
+        }))
+        .filter(item => {
+          const status = String(item.status || "").toLowerCase();
+
+          const hasCredentials =
+            item.accountId ||
+            item.accountID ||
+            item.login ||
+            item.accountLogin ||
+            item.password ||
+            item.accountPassword ||
+            item.loginPassword ||
+            item.pass ||
+            item.accountPass;
+
+          const approved =
+            status === "approved" ||
+            status === "completed" ||
+            status === "active";
+
+          return approved && hasCredentials;
+        });
+    } catch (purchaseError) {
+      console.warn("Could not read purchase credentials:", purchaseError);
+    }
+
+    const accountMap = new Map();
+    let successfulReads = 0;
+
+    results.forEach(result => {
+      if(result.status !== "fulfilled"){
+        console.warn("Account collection read failed:", result.reason);
+        return;
+      }
+
+      successfulReads++;
+      result.value.forEach(item => {
+        /* Avoid showing the same account twice if two collections contain it. */
+        const key = String(
+          item.accountId ||
+          item.accountID ||
+          item.login ||
+          item.accountLogin ||
+          item.id
+        );
+        accountMap.set(key, item);
+      });
+    });
+
+    // Merge credentials stored directly on approved purchases.
+    purchaseAccounts.forEach(item => {
+      const key = String(
+        item.accountId ||
+        item.accountID ||
+        item.login ||
+        item.accountLogin ||
+        item.id
+      );
+
+      if(!accountMap.has(key)){
+        accountMap.set(key, item);
+      }
+    });
+
+    const items = Array.from(accountMap.values());
+
+    if(items.length === 0){
+      if(successfulReads === 0){
+        grid.innerHTML = `
+          <div class="card empty">
+            Unable to read your funded account data. Please check the Firestore rules for the account collection.
+          </div>`;
+      }else{
+        grid.innerHTML = `
+          <div class="card empty">
+            Your account has been approved, but credentials have not been added yet.
+          </div>`;
+      }
+      return;
+    }
+
+    items.sort((a,b) =>
+      timestampValue(b.createdAt || b.updatedAt) -
+      timestampValue(a.createdAt || a.updatedAt)
+    );
+
+    grid.innerHTML = "";
+
+    items.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const packageName =
+        item.packageName ||
+        item.package ||
+        item.name ||
+        "Funded Account";
+
+      const accountId =
+        item.accountId ||
+        item.accountID ||
+        item.login ||
+        item.accountLogin ||
+        "-";
+
+      const login =
+        item.login ||
+        item.accountLogin ||
+        item.accountId ||
+        "-";
+
+      const password =
+        item.password ||
+        item.accountPassword ||
+        item.loginPassword ||
+        item.pass ||
+        item.accountPass ||
+        "-";
+
+      card.innerHTML = `
+        <h3>${escapeHtml(packageName)}</h3>
+
+        <div class="credential">
+          <div class="credential-row">
+            <span class="credential-label">Account ID</span>
+            <span class="credential-value">${escapeHtml(String(accountId))}</span>
+          </div>
+
+          <div class="credential-row">
+            <span class="credential-label">Login</span>
+            <span class="credential-value">${escapeHtml(String(login))}</span>
+          </div>
+
+          <div class="credential-row">
+            <span class="credential-label">Password</span>
+            <span class="credential-value">${escapeHtml(String(password))}</span>
+          </div>
+
+          <div class="credential-row">
+            <span class="credential-label">Status</span>
+            <span class="credential-value">
+              ${statusBadge(item.status || "active")}
+            </span>
+          </div>
+        </div>
+      `;
+
+      grid.appendChild(card);
+    });
+
+  }catch(error){
+    console.error("Unable to load accounts:", error);
+    grid.innerHTML =
+      '<div class="card empty">Unable to load accounts. Please refresh and try again.</div>';
+  }
+};
+
+/* =====================================================
+   PURCHASE HISTORY
+===================================================== */
+
+window.loadPurchases = async function(){
+
+  const table =
+    document.getElementById(
+      "purchasesTable"
+    );
+
+  if(!currentUser) return;
+
+  table.innerHTML =
+    '<tr><td colspan="4">Loading...</td></tr>';
+
+  try{
+
+    const items =
+      await getUserCollection(
+        "purchases"
+      );
+
+    if(items.length === 0){
+
+      table.innerHTML =
+        '<tr><td colspan="4" class="empty">No purchase history.</td></tr>';
+
+      return;
+    }
+
+    table.innerHTML = "";
+
+    items.sort(
+      (a,b) =>
+        timestampValue(b.createdAt) -
+        timestampValue(a.createdAt)
+    );
+
+    items.forEach(
+      item => {
+
+        const row =
+          document.createElement("tr");
+
+        row.innerHTML = `
+
+          <td>
+            ${escapeHtml(
+              item.packageName ||
+              "Funded Account"
+            )}
+          </td>
+
+          <td>
+            $${Number(
+              item.price || 0
+            ).toFixed(2)}
+          </td>
+
+          <td>
+            ${statusBadge(
+              item.status
+            )}
+          </td>
+
+          <td>
+            ${formatDate(
+              item.createdAt
+            )}
+          </td>
+
+        `;
+
+        table.appendChild(row);
+
+      }
+    );
+
+  }catch(error){
+
+    console.error(error);
+
+    table.innerHTML =
+      '<tr><td colspan="4" class="empty">Unable to load purchase history.</td></tr>';
+
+  }
+
+};
+
+
+/* =====================================================
+   FIRESTORE USER COLLECTION
+===================================================== */
+
+async function getUserCollection(
+  collectionName
+){
+
+  if(!currentUser)
+    return [];
+
+  const q =
+    query(
+      collection(db,collectionName),
+      where(
+        "userId",
+        "==",
+        currentUser.uid
+      )
+    );
+
+  const snap =
+    await getDocs(q);
+
+  const items = [];
+
+  snap.forEach(
+    docSnap => {
+
+      items.push({
+        id:docSnap.id,
+        ...docSnap.data()
+      });
+
+    }
+  );
+
+  return items;
+}
+
+
+/* =====================================================
+   HELPERS
+===================================================== */
+
+function statusBadge(status){
+
+  const value =
+    String(
+      status || "pending"
+    ).toLowerCase();
+
+  let cls =
+    "pending";
+
+  if(
+    value === "approved" ||
+    value === "active" ||
+    value === "completed"
+  ){
+    cls = "approved";
+  }
+
+  if(
+    value === "rejected" ||
+    value === "blocked" ||
+    value === "cancelled"
+  ){
+    cls = "rejected";
+  }
+
+  return `
+    <span class="badge ${cls}">
+      ${escapeHtml(value)}
+    </span>
+  `;
+}
+
+
+function timestampValue(timestamp){
+
+  if(!timestamp)
+    return 0;
+
+  if(
+    typeof timestamp.toMillis ===
+    "function"
+  ){
+    return timestamp.toMillis();
+  }
+
+  if(timestamp.seconds){
+    return timestamp.seconds * 1000;
+  }
+
+  return 0;
+}
+
+
+function formatDate(timestamp){
+
+  const value =
+    timestampValue(timestamp);
+
+  if(!value)
+    return "-";
+
+  return new Date(value)
+    .toLocaleString();
+}
+
+
+function showBoxMessage(
+  element,
+  text,
+  type
+){
+
+  element.textContent = text;
+
+  element.className =
+    "message " +
+    (
+      type === "success"
+      ? "success"
+      : "error"
+    );
+
+}
+
+
+function escapeHtml(value){
+
+  return String(
+    value ?? ""
+  )
+  .replaceAll("&","&amp;")
+  .replaceAll("<","&lt;")
+  .replaceAll(">","&gt;")
+  .replaceAll('"',"&quot;")
+  .replaceAll("'","&#039;");
+
+}
+
+
+function escapeAttribute(value){
+
+  return String(
+    value ?? ""
+  )
+  .replaceAll("&","&amp;")
+  .replaceAll('"',"&quot;")
+  .replaceAll("<","&lt;")
+  .replaceAll(">","&gt;");
+
+}
+
+
+function getAuthError(error){
+
+  switch(error.code){
+
+    case "auth/invalid-credential":
+      return "Invalid email or password.";
+
+    case "auth/user-not-found":
+      return "User account not found.";
+
+    case "auth/wrong-password":
+      return "Incorrect password.";
+
+    case "auth/email-already-in-use":
+      return "This email is already registered.";
+
+    case "auth/weak-password":
+      return "Password must be at least 6 characters.";
+
+    case "auth/invalid-email":
+      return "Please enter a valid email.";
+
+    case "auth/popup-closed-by-user":
+      return "Google login was cancelled.";
+
+    case "auth/operation-not-allowed":
+      return "This login method is not enabled in Firebase Authentication.";
+
+    default:
+      return error.message ||
+        "Authentication failed. Please try again.";
+  }
+
+}
+
+
+/* =====================================================
+   INITIAL PAGE
+===================================================== */
+
+openPage("dashboard");
+
+</script>
+
+</body>
+</html>

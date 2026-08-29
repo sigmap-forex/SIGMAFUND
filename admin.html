@@ -1,0 +1,3294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Sigma Funded | Admin Pro</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#020611;
+  --panel:#07111f;
+  --panel2:#050c17;
+  --border:#172943;
+  --blue:#2678ff;
+  --blue2:#1264ff;
+  --text:#fff;
+  --muted:#71809a;
+  --green:#4ade80;
+  --red:#ff7180;
+  --yellow:#ffd75a;
+}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+button,input,select,textarea{font:inherit}
+
+button{cursor:pointer}
+
+.hidden{display:none!important}
+
+/* ================= LOGIN ================= */
+
+.login-page{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  background:
+    radial-gradient(circle at top,#0c2c63 0,#020611 48%);
+}
+
+.login-box{
+  width:100%;
+  max-width:430px;
+  padding:32px;
+  border-radius:24px;
+  background:var(--panel);
+  border:1px solid #1b3559;
+  box-shadow:0 30px 100px #000b;
+}
+
+.logo{
+  width:65px;
+  height:65px;
+  border-radius:18px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#0d2c66;
+  color:#4da3ff;
+  font-size:30px;
+  font-weight:900;
+}
+
+.login-box h1{
+  text-align:center;
+  margin-top:16px;
+}
+
+.blue{color:#3185ff}
+
+.subtitle{
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  margin-top:7px;
+}
+
+label{
+  display:block;
+  margin:17px 0 7px;
+  color:#a8b4c7;
+  font-size:13px;
+}
+
+input,select,textarea{
+  width:100%;
+  padding:13px;
+  border-radius:11px;
+  border:1px solid #203650;
+  background:#030a15;
+  color:#fff;
+  outline:none;
+}
+
+textarea{
+  min-height:90px;
+  resize:vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+  border-color:var(--blue);
+}
+
+.primary{
+  width:100%;
+  border:0;
+  padding:14px;
+  border-radius:12px;
+  margin-top:20px;
+  color:#fff;
+  font-weight:800;
+  background:linear-gradient(135deg,#1264ff,#1946c8);
+}
+
+.primary:disabled{
+  opacity:.55;
+  cursor:not-allowed;
+}
+
+.login-error{
+  margin-top:15px;
+  padding:12px;
+  border-radius:10px;
+  background:#351017;
+  border:1px solid #722733;
+  color:#ff8c98;
+  font-size:13px;
+  line-height:1.5;
+}
+
+/* ================= APP ================= */
+
+.admin-app{
+  min-height:100vh;
+  display:flex;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+  width:250px;
+  min-height:100vh;
+  position:fixed;
+  left:0;
+  top:0;
+  background:#050c17;
+  border-right:1px solid var(--border);
+  padding:20px 14px;
+  z-index:100;
+}
+
+.side-logo{
+  padding:10px 12px 25px;
+  font-size:18px;
+  font-weight:900;
+}
+
+.side-logo span{color:#3185ff}
+
+.side-small{
+  color:var(--muted);
+  font-size:11px;
+  margin-top:5px;
+}
+
+.nav{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+.nav button{
+  width:100%;
+  border:1px solid transparent;
+  background:transparent;
+  color:#8492a8;
+  padding:13px;
+  border-radius:11px;
+  text-align:left;
+}
+
+.nav button:hover,
+.nav button.active{
+  background:#0b1b31;
+  border-color:#193963;
+  color:#fff;
+}
+
+.logout-side{
+  margin-top:20px!important;
+  color:#ff7380!important;
+}
+
+/* ================= MAIN ================= */
+
+.main{
+  width:calc(100% - 250px);
+  margin-left:250px;
+}
+
+.topbar{
+  height:70px;
+  padding:0 25px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#050c17;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:80;
+}
+
+.top-title{
+  font-size:18px;
+  font-weight:900;
+}
+
+.admin-email{
+  color:var(--muted);
+  font-size:12px;
+}
+
+.content{
+  padding:28px;
+  max-width:1550px;
+  margin:auto;
+}
+
+/* ================= STATS ================= */
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+}
+
+.stat{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:20px;
+}
+
+.stat-title{
+  color:var(--muted);
+  font-size:11px;
+  text-transform:uppercase;
+}
+
+.stat-value{
+  font-size:28px;
+  font-weight:900;
+  margin-top:10px;
+}
+
+.stat-small{
+  margin-top:6px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* ================= SECTIONS ================= */
+
+.page{width:100%}
+
+.section-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:16px;
+}
+
+.section-title h2{font-size:20px}
+
+.section{
+  margin-top:25px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:16px;
+}
+
+.card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:20px;
+}
+
+.card h3{
+  margin-bottom:8px;
+}
+
+.muted{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.5;
+}
+
+/* ================= TABLE ================= */
+
+.table-wrap{
+  overflow-x:auto;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:18px;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:850px;
+}
+
+th,td{
+  padding:14px;
+  border-bottom:1px solid #14243a;
+  text-align:left;
+  font-size:13px;
+}
+
+th{
+  color:var(--muted);
+  font-size:10px;
+  text-transform:uppercase;
+}
+
+td{color:#dbe5f4}
+
+tr:hover{background:#091728}
+
+/* ================= BADGES ================= */
+
+.badge{
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:10px;
+  font-weight:800;
+}
+
+.badge-pending{
+  background:#3b2d08;
+  color:var(--yellow);
+}
+
+.badge-approved,
+.badge-active{
+  background:#092c20;
+  color:#5ee7b5;
+}
+
+.badge-rejected,
+.badge-blocked{
+  background:#351017;
+  color:#ff8793;
+}
+
+/* ================= BUTTONS ================= */
+
+.actions{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  border:0;
+  padding:8px 11px;
+  border-radius:8px;
+  color:#fff;
+  font-size:11px;
+  font-weight:700;
+}
+
+.btn-blue{background:#155ee8}
+.btn-green{background:#087d55}
+.btn-red{background:#a92d3a}
+.btn-dark{background:#14243a}
+.btn-orange{background:#a66508}
+
+.btn:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+/* ================= MODAL ================= */
+
+.modal{
+  position:fixed;
+  inset:0;
+  background:#000c;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  z-index:200;
+}
+
+.modal-box{
+  width:100%;
+  max-width:520px;
+  max-height:90vh;
+  overflow:auto;
+  background:var(--panel);
+  border:1px solid #203958;
+  border-radius:20px;
+  padding:24px;
+}
+
+.modal-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:10px;
+}
+
+.close{
+  border:0;
+  background:#17243a;
+  color:white;
+  width:32px;
+  height:32px;
+  border-radius:8px;
+  font-size:20px;
+}
+
+/* ================= MOBILE ================= */
+
+.mobile-menu{
+  display:none;
+  border:0;
+  background:#10213a;
+  color:#fff;
+  padding:9px 12px;
+  border-radius:8px;
+}
+
+@media(max-width:1050px){
+  .stats{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:750px){
+
+  .sidebar{
+    transform:translateX(-100%);
+    transition:.25s;
+  }
+
+  .sidebar.open{
+    transform:translateX(0);
+  }
+
+  .main{
+    width:100%;
+    margin-left:0;
+  }
+
+  .mobile-menu{
+    display:block;
+  }
+
+  .content{
+    padding:18px;
+  }
+
+  .stats{
+    grid-template-columns:1fr;
+  }
+
+  .admin-email{
+    display:none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= ADMIN LOGIN ================= -->
+
+<div id="loginPage" class="login-page">
+
+  <div class="login-box">
+
+    <div class="logo">Σ</div>
+
+    <h1>
+      SIGMA <span class="blue">FUNDED</span>
+    </h1>
+
+    <div class="subtitle">
+      Secure Administrator Portal
+    </div>
+
+    <form id="adminLoginForm">
+
+      <label>Email</label>
+      <input
+        id="adminEmail"
+        type="email"
+        required
+        autocomplete="email"
+        placeholder="admin@example.com"
+      >
+
+      <label>Password</label>
+      <input
+        id="adminPassword"
+        type="password"
+        required
+        autocomplete="current-password"
+        placeholder="Enter password"
+      >
+
+      <button
+        id="adminLoginBtn"
+        class="primary"
+        type="submit"
+      >
+        Admin Login
+      </button>
+
+    </form>
+
+    <div id="loginError" class="login-error hidden"></div>
+
+  </div>
+</div>
+
+
+<!-- ================= ADMIN APPLICATION ================= -->
+
+<div id="adminApp" class="admin-app hidden">
+
+  <aside id="sidebar" class="sidebar">
+
+    <div class="side-logo">
+      SIGMA <span>FUNDED</span>
+      <div class="side-small">ADMIN PRO</div>
+    </div>
+
+    <nav class="nav">
+
+      <button class="active" data-page="dashboard">
+        📊 Dashboard
+      </button>
+
+      <button data-page="users">
+        👥 Users
+      </button>
+
+      <button data-page="deposits">
+        💳 Deposits
+      </button>
+
+      <button data-page="withdrawals">
+        💸 Withdrawals
+      </button>
+
+      <button data-page="purchaseRequests">
+        🛒 Purchase Requests
+      </button>
+
+      <button data-page="packages">
+        📦 Funded Packages
+      </button>
+
+      <button data-page="accounts">
+        🧾 Funded Accounts
+      </button>
+
+      <button data-page="settings">
+        ⚙️ Payment Settings
+      </button>
+
+      <button id="sideLogout" class="logout-side">
+        🚪 Logout
+      </button>
+
+    </nav>
+  </aside>
+
+
+  <div class="main">
+
+    <header class="topbar">
+
+      <button id="mobileMenu" class="mobile-menu">
+        ☰
+      </button>
+
+      <div id="pageTitle" class="top-title">
+        Dashboard
+      </div>
+
+      <div id="adminEmailDisplay" class="admin-email">
+        —
+      </div>
+
+    </header>
+
+
+    <main class="content">
+
+
+      <!-- ================= DASHBOARD ================= -->
+
+      <section id="page-dashboard" class="page">
+
+        <div class="stats">
+
+          <div class="stat">
+            <div class="stat-title">Total Users</div>
+            <div id="totalUsers" class="stat-value">0</div>
+            <div class="stat-small">Registered user accounts</div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-title">Total Deposits</div>
+            <div id="totalDeposits" class="stat-value">0</div>
+            <div class="stat-small">Deposit requests</div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-title">Deposit Volume</div>
+            <div id="depositVolume" class="stat-value">$0.00</div>
+            <div class="stat-small">Approved + pending amount</div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-title">Pending Deposits</div>
+            <div id="pendingDeposits" class="stat-value">0</div>
+            <div class="stat-small">Awaiting approval</div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-title">Total Purchases</div>
+            <div id="totalPurchases" class="stat-value">0</div>
+            <div class="stat-small">Funded account orders</div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-title">Pending Withdrawals</div>
+            <div id="pendingWithdrawals" class="stat-value">0</div>
+            <div class="stat-small">Awaiting action</div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-title">Funded Accounts</div>
+            <div id="totalAccounts" class="stat-value">0</div>
+            <div class="stat-small">Delivered accounts</div>
+          </div>
+
+        </div>
+
+
+        <div class="section">
+
+          <div class="section-title">
+            <h2>Quick Management</h2>
+          </div>
+
+          <div class="grid">
+
+            <div class="card">
+              <h3>Users</h3>
+              <p class="muted">
+                View users, manage balances and account status.
+              </p>
+
+              <button
+                class="btn btn-blue"
+                style="margin-top:15px"
+                onclick="openPage('users')"
+              >
+                Manage Users
+              </button>
+            </div>
+
+            <div class="card">
+              <h3>Deposits</h3>
+              <p class="muted">
+                Review pending deposit requests and approve or reject them.
+              </p>
+
+              <button
+                class="btn btn-blue"
+                style="margin-top:15px"
+                onclick="openPage('deposits')"
+              >
+                Manage Deposits
+              </button>
+            </div>
+
+            <div class="card">
+              <h3>Withdrawals</h3>
+              <p class="muted">
+                Review withdrawal requests and update their status.
+              </p>
+
+              <button
+                class="btn btn-blue"
+                style="margin-top:15px"
+                onclick="openPage('withdrawals')"
+              >
+                Manage Withdrawals
+              </button>
+            </div>
+
+            <div class="card">
+              <h3>Purchase Requests</h3>
+              <p class="muted">
+                Approve user funded-account purchases and provide account credentials.
+              </p>
+              <button class="btn btn-blue" style="margin-top:15px" onclick="openPage('purchaseRequests')">
+                Manage Purchases
+              </button>
+            </div>
+
+            <div class="card">
+              <h3>Funded Packages</h3>
+              <p class="muted">
+                Create and manage the funded account packages available to users.
+              </p>
+
+              <button
+                class="btn btn-blue"
+                style="margin-top:15px"
+                onclick="openPage('packages')"
+              >
+                Manage Packages
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- ================= USERS ================= -->
+
+      <section id="page-users" class="page hidden">
+
+        <div class="section-title">
+
+          <h2>Users</h2>
+
+          <button
+            class="btn btn-blue"
+            onclick="loadUsers()"
+          >
+            ↻ Refresh
+          </button>
+
+        </div>
+
+        <div class="table-wrap">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Balance</th>
+                <th>Status</th>
+                <th>Role</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="usersTable">
+              <tr>
+                <td colspan="6">Loading users...</td>
+              </tr>
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </section>
+
+
+      <!-- ================= DEPOSITS ================= -->
+
+      <section id="page-deposits" class="page hidden">
+
+        <div class="section-title">
+
+          <h2>Deposit Requests</h2>
+
+          <button
+            class="btn btn-blue"
+            onclick="loadDeposits()"
+          >
+            ↻ Refresh
+          </button>
+
+        </div>
+
+        <div class="table-wrap">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Amount</th>
+                <th>Method</th>
+                <th>Transaction ID</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody id="depositsTable">
+              <tr>
+                <td colspan="6">Loading deposits...</td>
+              </tr>
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </section>
+
+
+      <!-- ================= WITHDRAWALS ================= -->
+
+      <section id="page-withdrawals" class="page hidden">
+
+        <div class="section-title">
+
+          <h2>Withdrawal Requests</h2>
+
+          <button
+            class="btn btn-blue"
+            onclick="loadWithdrawals()"
+          >
+            ↻ Refresh
+          </button>
+
+        </div>
+
+        <div class="table-wrap">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Amount</th>
+                <th>Method</th>
+                <th>Account</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody id="withdrawalsTable">
+              <tr>
+                <td colspan="6">Loading withdrawals...</td>
+              </tr>
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </section>
+
+
+      <!-- ================= PURCHASE REQUESTS ================= -->
+      <section id="page-purchaseRequests" class="page hidden">
+        <div class="section-title">
+          <h2>Purchase Requests</h2>
+          <button class="btn btn-blue" onclick="loadPurchaseRequests()">↻ Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>User</th><th>Package</th><th>Account Size</th><th>Price</th><th>Status</th><th>Date</th><th>Action</th>
+            </tr></thead>
+            <tbody id="purchaseRequestsTable"><tr><td colspan="7">Loading purchase requests...</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= PACKAGES ================= -->
+
+      <section id="page-packages" class="page hidden">
+
+        <div class="section-title">
+
+          <h2>Funded Packages</h2>
+
+          <button
+            class="btn btn-blue"
+            onclick="openPackageModal()"
+          >
+            + Add Package
+          </button>
+
+        </div>
+
+        <div id="packagesGrid" class="grid">
+          <div class="card">Loading packages...</div>
+        </div>
+
+      </section>
+
+
+      <!-- ================= FUNDED ACCOUNTS ================= -->
+
+      <section id="page-accounts" class="page hidden">
+
+        <div class="section-title">
+
+          <h2>User Funded Accounts</h2>
+
+          <button
+            class="btn btn-blue"
+            onclick="loadAccounts()"
+          >
+            ↻ Refresh
+          </button>
+
+        </div>
+
+        <div class="table-wrap">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>User ID</th>
+                <th>Package</th>
+                <th>Account ID</th>
+                <th>Login</th>
+                <th>Password</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+
+            <tbody id="accountsTable">
+              <tr>
+                <td colspan="6">Loading accounts...</td>
+              </tr>
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </section>
+
+
+      <!-- ================= SETTINGS ================= -->
+
+      <section id="page-settings" class="page hidden">
+
+        <div class="section-title">
+          <h2>Payment Settings</h2>
+        </div>
+
+        <div class="card">
+
+          <label>Bkash Number</label>
+          <input id="bkashNumber">
+
+          <label>Nagad Number</label>
+          <input id="nagadNumber">
+
+          <label>Rocket Number</label>
+          <input id="rocketNumber">
+
+          <label>UPI ID</label>
+          <input id="upiId">
+
+          <label>Payment QR URL</label>
+          <input id="qrUrl">
+
+          <button
+            id="saveSettingsBtn"
+            class="primary"
+            onclick="saveSettings()"
+          >
+            Save Payment Settings
+          </button>
+
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+</div>
+
+
+<!-- ================= USER MODAL ================= -->
+
+<div id="userModal" class="modal hidden">
+
+  <div class="modal-box">
+
+    <div class="modal-head">
+      <h2>Manage User</h2>
+
+      <button
+        class="close"
+        onclick="closeModal('userModal')"
+      >
+        ×
+      </button>
+    </div>
+
+    <input type="hidden" id="editUserId">
+
+    <label>Name</label>
+    <input id="editUserName" disabled>
+
+    <label>Email</label>
+    <input id="editUserEmail" disabled>
+
+    <label>Balance</label>
+    <input
+      id="editUserBalance"
+      type="number"
+      step="0.01"
+      min="0"
+    >
+
+    <label>Status</label>
+
+    <select id="editUserStatus">
+      <option value="active">Active</option>
+      <option value="blocked">Blocked</option>
+    </select>
+
+    <button
+      class="primary"
+      onclick="saveUserChanges()"
+    >
+      Save Changes
+    </button>
+
+  </div>
+</div>
+
+
+<!-- ================= PURCHASE APPROVAL MODAL ================= -->
+<div id="purchaseApprovalModal" class="modal hidden">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2>Approve Purchase</h2>
+      <button class="close" type="button" onclick="closeModal('purchaseApprovalModal')">×</button>
+    </div>
+    <p id="purchaseApprovalInfo" class="muted" style="margin-bottom:10px"></p>
+    <input type="hidden" id="approvePurchaseId">
+    <input type="hidden" id="approveUserId">
+    <input type="hidden" id="approvePackageId">
+    <input type="hidden" id="approvePackageName">
+    <input type="hidden" id="approveAccountSize">
+    <label>Account ID</label>
+    <input id="approveAccountId" type="text" placeholder="Example: 12345678" autocomplete="off">
+    <label>Login / Username</label>
+    <input id="approveLogin" type="text" placeholder="Trading account login" autocomplete="off">
+    <label>Password</label>
+    <input id="approvePassword" type="text" placeholder="Trading account password" autocomplete="off">
+    <label>Account Status</label>
+    <select id="approveAccountStatus">
+      <option value="active">Active</option>
+      <option value="pending">Pending</option>
+    </select>
+    <button id="approvePurchaseBtn" class="primary" type="button" onclick="approvePurchase()">
+      Approve &amp; Deliver Account
+    </button>
+  </div>
+</div>
+
+<!-- ================= PACKAGE MODAL ================= -->
+
+<div id="packageModal" class="modal hidden">
+
+  <div class="modal-box">
+
+    <div class="modal-head">
+
+      <h2>Add Funded Package</h2>
+
+      <button
+        class="close"
+        onclick="closeModal('packageModal')"
+      >
+        ×
+      </button>
+
+    </div>
+
+    <input type="hidden" id="packageId">
+
+    <label>Package Name</label>
+    <input
+      id="packageName"
+      placeholder="Example: $10,000 Challenge"
+    >
+
+    <label>Account Size</label>
+    <input
+      id="packageSize"
+      type="number"
+      placeholder="10000"
+    >
+
+    <label>Price</label>
+    <input
+      id="packagePrice"
+      type="number"
+      step="0.01"
+      placeholder="99"
+    >
+
+    <label>Description</label>
+    <textarea
+      id="packageDescription"
+      placeholder="Challenge details"
+    ></textarea>
+
+    <button
+      class="primary"
+      onclick="savePackage()"
+    >
+      Save Package
+    </button>
+
+  </div>
+</div>
+
+
+<script type="module">
+
+/* =========================================================
+   FIREBASE IMPORTS
+========================================================= */
+
+import {
+  initializeApp
+} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  setDoc,
+  updateDoc,
+  addDoc,
+  deleteDoc,
+  serverTimestamp
+} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+/* =========================================================
+   FIREBASE CONFIG
+========================================================= */
+
+const firebaseConfig = {
+  apiKey:"AIzaSyCa-iaS-IsqQlMYPWpAKNMmAg9Ul16VrAw",
+  authDomain:"sigma-4c125.firebaseapp.com",
+  projectId:"sigma-4c125",
+  storageBucket:"sigma-4c125.firebasestorage.app",
+  messagingSenderId:"765145402601",
+  appId:"1:765145402601:web:cf93403edc0abbd07b7478"
+};
+
+
+/* =========================================================
+   INITIALIZE FIREBASE
+========================================================= */
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+
+/* =========================================================
+   DOM
+========================================================= */
+
+const loginPage =
+document.getElementById("loginPage");
+
+const adminApp =
+document.getElementById("adminApp");
+
+const loginError =
+document.getElementById("loginError");
+
+const adminLoginBtn =
+document.getElementById("adminLoginBtn");
+
+const adminEmailDisplay =
+document.getElementById("adminEmailDisplay");
+
+
+/* =========================================================
+   FIREBASE ERROR MESSAGE
+========================================================= */
+
+function firebaseError(error){
+
+  console.error(error);
+
+  const code = error?.code || "";
+
+  const messages = {
+
+    "auth/invalid-credential":
+      "Invalid email or password.",
+
+    "auth/user-not-found":
+      "No Firebase Authentication account was found for this email.",
+
+    "auth/wrong-password":
+      "Incorrect password.",
+
+    "auth/invalid-email":
+      "Invalid email address.",
+
+    "auth/too-many-requests":
+      "Too many login attempts. Please try again later.",
+
+    "auth/network-request-failed":
+      "Network connection failed.",
+
+    "auth/operation-not-allowed":
+      "Email/Password Authentication is not enabled in Firebase.",
+
+    "permission-denied":
+      "Firestore permission denied. Check your Firestore Rules."
+
+  };
+
+  return messages[code] ||
+    error?.message ||
+    "An unexpected error occurred.";
+
+}
+
+
+/* =========================================================
+   SHOW LOGIN ERROR
+========================================================= */
+
+function showLoginError(message){
+
+  loginError.textContent = message;
+  loginError.classList.remove("hidden");
+
+}
+
+
+/* =========================================================
+   ADMIN LOGIN
+========================================================= */
+
+document
+.getElementById("adminLoginForm")
+.addEventListener("submit", async function(event){
+
+  event.preventDefault();
+
+  loginError.classList.add("hidden");
+
+  const email =
+    document
+    .getElementById("adminEmail")
+    .value
+    .trim();
+
+  const password =
+    document
+    .getElementById("adminPassword")
+    .value;
+
+  if(!email || !password){
+
+    showLoginError("Please enter your email and password.");
+    return;
+
+  }
+
+  adminLoginBtn.disabled = true;
+  adminLoginBtn.textContent = "Authenticating...";
+
+  try{
+
+    /*
+      First authenticate the user.
+    */
+
+    const credential =
+      await signInWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
+
+    /*
+      Then check Firestore admin profile.
+    */
+
+    const uid =
+      credential.user.uid;
+
+    const adminRef =
+      doc(db,"users",uid);
+
+    const adminSnap =
+      await getDoc(adminRef);
+
+    if(!adminSnap.exists()){
+
+      await signOut(auth);
+
+      throw new Error(
+        "Admin profile not found. Create a users document with your Firebase Authentication UID and set role to admin."
+      );
+
+    }
+
+    const adminData =
+      adminSnap.data();
+
+    if(adminData.role !== "admin"){
+
+      await signOut(auth);
+
+      throw new Error(
+        "Access denied. This account does not have the admin role."
+      );
+
+    }
+
+    /*
+      Authentication + Admin authorization successful.
+      onAuthStateChanged() will display the panel.
+    */
+
+  }
+  catch(error){
+
+    showLoginError(
+      firebaseError(error)
+    );
+
+  }
+  finally{
+
+    adminLoginBtn.disabled = false;
+    adminLoginBtn.textContent = "Admin Login";
+
+  }
+
+});
+
+
+/* =========================================================
+   AUTH STATE
+========================================================= */
+
+onAuthStateChanged(
+  auth,
+  async function(user){
+
+    if(!user){
+
+      loginPage.classList.remove("hidden");
+      adminApp.classList.add("hidden");
+
+      return;
+
+    }
+
+    try{
+
+      const adminRef =
+        doc(db,"users",user.uid);
+
+      const adminSnap =
+        await getDoc(adminRef);
+
+      if(
+        !adminSnap.exists() ||
+        adminSnap.data().role !== "admin"
+      ){
+
+        await signOut(auth);
+
+        showLoginError(
+          "Admin profile not found or admin role is missing."
+        );
+
+        return;
+
+      }
+
+      loginPage.classList.add("hidden");
+      adminApp.classList.remove("hidden");
+
+      adminEmailDisplay.textContent =
+        user.email || "Administrator";
+
+      await loadDashboard();
+
+    }
+    catch(error){
+
+      console.error(error);
+
+      await signOut(auth);
+
+      showLoginError(
+        firebaseError(error)
+      );
+
+    }
+
+  }
+);
+
+
+/* =========================================================
+   PAGE NAVIGATION
+========================================================= */
+
+const pageTitles = {
+
+  dashboard:"Dashboard",
+  users:"Users",
+  deposits:"Deposit Requests",
+  withdrawals:"Withdrawal Requests",
+  purchaseRequests:"Purchase Requests",
+  packages:"Funded Packages",
+  accounts:"User Funded Accounts",
+  settings:"Payment Settings"
+
+};
+
+
+window.openPage = async function(page){
+
+  document
+  .querySelectorAll(".page")
+  .forEach(element =>
+    element.classList.add("hidden")
+  );
+
+  const target =
+    document.getElementById(
+      "page-" + page
+    );
+
+  if(target){
+    target.classList.remove("hidden");
+  }
+
+  document
+  .querySelectorAll(".nav button[data-page]")
+  .forEach(button => {
+
+    button.classList.toggle(
+      "active",
+      button.dataset.page === page
+    );
+
+  });
+
+  document
+  .getElementById("pageTitle")
+  .textContent =
+    pageTitles[page] || "Admin Panel";
+
+  document
+  .getElementById("sidebar")
+  .classList.remove("open");
+
+  if(page === "dashboard")
+    await loadDashboard();
+
+  if(page === "users")
+    await loadUsers();
+
+  if(page === "deposits")
+    await loadDeposits();
+
+  if(page === "withdrawals")
+    await loadWithdrawals();
+
+  if(page === "purchaseRequests")
+    await loadPurchaseRequests();
+
+  if(page === "packages")
+    await loadPackages();
+
+  if(page === "accounts")
+    await loadAccounts();
+
+  if(page === "settings")
+    await loadSettings();
+
+};
+
+
+document
+.querySelectorAll(".nav button[data-page]")
+.forEach(button => {
+
+  button.addEventListener(
+    "click",
+    () => openPage(button.dataset.page)
+  );
+
+});
+
+
+/* =========================================================
+   DASHBOARD
+========================================================= */
+
+async function loadDashboard(){
+
+  const ids = [
+    "totalUsers",
+    "totalDeposits",
+    "depositVolume",
+    "pendingDeposits",
+    "totalPurchases",
+    "pendingWithdrawals",
+    "totalAccounts"
+  ];
+
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.textContent = id === "depositVolume" ? "$0.00" : "0";
+  });
+
+  try{
+
+    /*
+      Load every dashboard collection independently.
+      This keeps one missing/empty collection from making the
+      complete dashboard appear as zero.
+    */
+    const [usersSnap, depositsSnap, withdrawalsSnap, purchasesSnap, accountsSnap] =
+      await Promise.all([
+        getDocs(collection(db,"users")),
+        getDocs(collection(db,"deposits")),
+        getDocs(collection(db,"withdrawals")),
+        getDocs(collection(db,"purchases")),
+        getDocs(collection(db,"fundedAccounts"))
+      ]);
+
+    /* Count real users only; do not count admin profiles. */
+    const realUsers = usersSnap.docs.filter(d => {
+      const role = String(d.data().role || "user").toLowerCase();
+      return role !== "admin";
+    });
+
+    /* Deposit statistics */
+    const deposits = depositsSnap.docs.map(d => d.data());
+    const pendingDeposits = deposits.filter(
+      d => String(d.status || "pending").toLowerCase() === "pending"
+    ).length;
+
+    const depositVolume = deposits.reduce((sum,d) => {
+      const amount = Number(d.amount || 0);
+      return Number.isFinite(amount) ? sum + amount : sum;
+    },0);
+
+    /* Withdrawal statistics */
+    const pendingWithdrawals = withdrawalsSnap.docs.filter(
+      d => String(d.data().status || "pending").toLowerCase() === "pending"
+    ).length;
+
+    /* Purchase statistics */
+    const totalPurchases = purchasesSnap.size;
+
+    /* Delivered funded-account statistics */
+    const totalAccounts = accountsSnap.size;
+
+    document.getElementById("totalUsers").textContent = realUsers.length;
+    document.getElementById("totalDeposits").textContent = depositsSnap.size;
+    document.getElementById("depositVolume").textContent =
+      "$" + depositVolume.toFixed(2);
+    document.getElementById("pendingDeposits").textContent = pendingDeposits;
+    document.getElementById("totalPurchases").textContent = totalPurchases;
+    document.getElementById("pendingWithdrawals").textContent = pendingWithdrawals;
+    document.getElementById("totalAccounts").textContent = totalAccounts;
+
+  }
+  catch(error){
+
+    console.error("Dashboard error:", error);
+
+    /*
+      If Firestore blocks a collection, show a visible warning
+      instead of silently leaving misleading zero values.
+    */
+    const volume = document.getElementById("depositVolume");
+    if(volume) volume.title = firebaseError(error);
+
+  }
+
+}
+
+
+
+/* =========================================================
+   USERS
+========================================================= */
+
+window.loadUsers = async function(){
+
+  const table =
+    document.getElementById("usersTable");
+
+  table.innerHTML =
+    `<tr><td colspan="6">Loading users...</td></tr>`;
+
+  try{
+
+    const snap =
+      await getDocs(
+        collection(db,"users")
+      );
+
+    if(snap.empty){
+
+      table.innerHTML =
+        `<tr><td colspan="6">No users found.</td></tr>`;
+
+      return;
+
+    }
+
+    table.innerHTML = "";
+
+    snap.forEach(documentSnap => {
+
+      const data =
+        documentSnap.data();
+
+      const id =
+        documentSnap.id;
+
+      const name =
+        data.name ||
+        data.displayName ||
+        "Unknown";
+
+      const email =
+        data.email ||
+        "—";
+
+      const balance =
+        Number(data.balance || 0);
+
+      const status =
+        data.status || "active";
+
+      const role =
+        data.role || "user";
+
+      const row =
+        document.createElement("tr");
+
+      row.innerHTML = `
+
+        <td>${escapeHTML(name)}</td>
+
+        <td>${escapeHTML(email)}</td>
+
+        <td>$${balance.toFixed(2)}</td>
+
+        <td>
+          <span class="badge ${
+            status === "blocked"
+            ? "badge-blocked"
+            : "badge-active"
+          }">
+            ${escapeHTML(status)}
+          </span>
+        </td>
+
+        <td>${escapeHTML(role)}</td>
+
+        <td>
+
+          <div class="actions">
+
+            <button
+              class="btn btn-blue"
+              data-edit="${id}"
+            >
+              Manage
+            </button>
+
+            ${
+              status === "blocked"
+              ?
+              `<button
+                class="btn btn-green"
+                data-toggle="${id}"
+              >
+                Unblock
+              </button>`
+              :
+              `<button
+                class="btn btn-red"
+                data-toggle="${id}"
+              >
+                Block
+              </button>`
+            }
+
+          </div>
+
+        </td>
+      `;
+
+      table.appendChild(row);
+
+    });
+
+
+    table
+    .querySelectorAll("[data-edit]")
+    .forEach(button => {
+
+      button.onclick =
+        () => openUserModal(button.dataset.edit);
+
+    });
+
+
+    table
+    .querySelectorAll("[data-toggle]")
+    .forEach(button => {
+
+      button.onclick =
+        () => toggleUserStatus(button.dataset.toggle);
+
+    });
+
+  }
+  catch(error){
+
+    console.error(error);
+
+    table.innerHTML =
+      `<tr>
+        <td colspan="6">
+          Failed to load users: ${escapeHTML(firebaseError(error))}
+        </td>
+      </tr>`;
+
+  }
+
+};
+
+
+/* =========================================================
+   OPEN USER MODAL
+========================================================= */
+
+async function openUserModal(userId){
+
+  try{
+
+    const snap =
+      await getDoc(
+        doc(db,"users",userId)
+      );
+
+    if(!snap.exists()){
+
+      alert("User profile not found.");
+      return;
+
+    }
+
+    const data =
+      snap.data();
+
+    document.getElementById("editUserId")
+      .value = userId;
+
+    document.getElementById("editUserName")
+      .value =
+      data.name || data.displayName || "";
+
+    document.getElementById("editUserEmail")
+      .value =
+      data.email || "";
+
+    document.getElementById("editUserBalance")
+      .value =
+      Number(data.balance || 0);
+
+    document.getElementById("editUserStatus")
+      .value =
+      data.status || "active";
+
+    document
+      .getElementById("userModal")
+      .classList.remove("hidden");
+
+  }
+  catch(error){
+
+    alert(firebaseError(error));
+
+  }
+
+}
+
+
+/* =========================================================
+   SAVE USER CHANGES
+========================================================= */
+
+window.saveUserChanges = async function(){
+
+  const userId =
+    document.getElementById("editUserId").value;
+
+  const balance =
+    Number(
+      document.getElementById("editUserBalance").value
+    );
+
+  const status =
+    document.getElementById("editUserStatus").value;
+
+  if(!userId){
+
+    alert("Invalid user.");
+    return;
+
+  }
+
+  if(balance < 0){
+
+    alert("Balance cannot be negative.");
+    return;
+
+  }
+
+  try{
+
+    await updateDoc(
+      doc(db,"users",userId),
+      {
+        balance:balance,
+        status:status,
+        updatedAt:serverTimestamp()
+      }
+    );
+
+    closeModal("userModal");
+
+    await loadUsers();
+    await loadDashboard();
+
+    alert("User updated successfully.");
+
+  }
+  catch(error){
+
+    alert(
+      "Unable to update user: " +
+      firebaseError(error)
+    );
+
+  }
+
+};
+
+
+/* =========================================================
+   BLOCK / UNBLOCK
+========================================================= */
+
+async function toggleUserStatus(userId){
+
+  try{
+
+    const ref =
+      doc(db,"users",userId);
+
+    const snap =
+      await getDoc(ref);
+
+    if(!snap.exists()){
+
+      alert("User not found.");
+      return;
+
+    }
+
+    const current =
+      snap.data().status || "active";
+
+    const next =
+      current === "blocked"
+      ? "active"
+      : "blocked";
+
+    await updateDoc(
+      ref,
+      {
+        status:next,
+        updatedAt:serverTimestamp()
+      }
+    );
+
+    await loadUsers();
+
+  }
+  catch(error){
+
+    alert(firebaseError(error));
+
+  }
+
+}
+
+
+/* =========================================================
+   DEPOSITS
+========================================================= */
+
+window.loadDeposits = async function(){
+
+  const table =
+    document.getElementById("depositsTable");
+
+  table.innerHTML =
+    `<tr><td colspan="6">Loading deposits...</td></tr>`;
+
+  try{
+
+    const snap =
+      await getDocs(
+        collection(db,"deposits")
+      );
+
+    if(snap.empty){
+
+      table.innerHTML =
+        `<tr><td colspan="6">No deposit requests found.</td></tr>`;
+
+      return;
+
+    }
+
+    table.innerHTML = "";
+
+    snap.forEach(documentSnap => {
+
+      const data =
+        documentSnap.data();
+
+      const id =
+        documentSnap.id;
+
+      const status =
+        data.status || "pending";
+
+      const row =
+        document.createElement("tr");
+
+      row.innerHTML = `
+
+        <td>
+          ${escapeHTML(
+            data.userEmail ||
+            data.email ||
+            data.userId ||
+            "Unknown"
+          )}
+        </td>
+
+        <td>
+          $${Number(data.amount || 0).toFixed(2)}
+        </td>
+
+        <td>
+          ${escapeHTML(data.method || "—")}
+        </td>
+
+        <td>
+          ${escapeHTML(
+            data.transactionId ||
+            data.txId ||
+            "—"
+          )}
+        </td>
+
+        <td>
+          <span class="badge ${
+            status === "approved"
+            ? "badge-approved"
+            : status === "rejected"
+            ? "badge-rejected"
+            : "badge-pending"
+          }">
+            ${escapeHTML(status)}
+          </span>
+        </td>
+
+        <td>
+
+          ${
+            status === "pending"
+            ?
+            `
+            <div class="actions">
+
+              <button
+                class="btn btn-green"
+                data-deposit-approve="${id}"
+              >
+                Approve
+              </button>
+
+              <button
+                class="btn btn-red"
+                data-deposit-reject="${id}"
+              >
+                Reject
+              </button>
+
+            </div>
+            `
+            :
+            "No action"
+          }
+
+        </td>
+      `;
+
+      table.appendChild(row);
+
+    });
+
+
+    table
+    .querySelectorAll("[data-deposit-approve]")
+    .forEach(button => {
+
+      button.onclick =
+        () => processDeposit(
+          button.dataset.depositApprove,
+          "approved"
+        );
+
+    });
+
+
+    table
+    .querySelectorAll("[data-deposit-reject]")
+    .forEach(button => {
+
+      button.onclick =
+        () => processDeposit(
+          button.dataset.depositReject,
+          "rejected"
+        );
+
+    });
+
+  }
+  catch(error){
+
+    console.error(error);
+
+    table.innerHTML =
+      `<tr>
+        <td colspan="6">
+          Failed to load deposits.
+        </td>
+      </tr>`;
+
+  }
+
+};
+
+
+/* =========================================================
+   PROCESS DEPOSIT
+========================================================= */
+
+async function processDeposit(
+  depositId,
+  newStatus
+){
+
+  try{
+
+    const depositRef =
+      doc(db,"deposits",depositId);
+
+    const depositSnap =
+      await getDoc(depositRef);
+
+    if(!depositSnap.exists()){
+
+      alert("Deposit request not found.");
+      return;
+
+    }
+
+    const deposit =
+      depositSnap.data();
+
+    if(
+      deposit.status &&
+      deposit.status !== "pending"
+    ){
+
+      alert("This request has already been processed.");
+      return;
+
+    }
+
+    await updateDoc(
+      depositRef,
+      {
+        status:newStatus,
+        processedAt:serverTimestamp()
+      }
+    );
+
+
+    /*
+      When approved, add the requested amount
+      to the user's balance.
+
+      The deposit must contain userId.
+    */
+
+    if(newStatus === "approved"){
+
+      const userId =
+        deposit.userId;
+
+      const amount =
+        Number(deposit.amount || 0);
+
+      if(!userId){
+
+        alert(
+          "Deposit approved, but userId is missing from this request."
+        );
+
+      }
+      else if(amount > 0){
+
+        const userRef =
+          doc(db,"users",userId);
+
+        const userSnap =
+          await getDoc(userRef);
+
+        if(userSnap.exists()){
+
+          const user =
+            userSnap.data();
+
+          const oldBalance =
+            Number(user.balance || 0);
+
+          await updateDoc(
+            userRef,
+            {
+              balance:
+                oldBalance + amount,
+
+              updatedAt:
+                serverTimestamp()
+            }
+          );
+
+        }
+
+      }
+
+    }
+
+    await loadDeposits();
+    await loadDashboard();
+
+    alert(
+      newStatus === "approved"
+      ? "Deposit approved successfully."
+      : "Deposit rejected successfully."
+    );
+
+  }
+  catch(error){
+
+    alert(
+      "Deposit processing failed: " +
+      firebaseError(error)
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   WITHDRAWALS
+========================================================= */
+
+window.loadWithdrawals = async function(){
+
+  const table =
+    document.getElementById("withdrawalsTable");
+
+  table.innerHTML =
+    `<tr><td colspan="6">Loading withdrawals...</td></tr>`;
+
+  try{
+
+    const snap =
+      await getDocs(
+        collection(db,"withdrawals")
+      );
+
+    if(snap.empty){
+
+      table.innerHTML =
+        `<tr><td colspan="6">No withdrawal requests found.</td></tr>`;
+
+      return;
+
+    }
+
+    table.innerHTML = "";
+
+    snap.forEach(documentSnap => {
+
+      const data =
+        documentSnap.data();
+
+      const id =
+        documentSnap.id;
+
+      const status =
+        data.status || "pending";
+
+      const row =
+        document.createElement("tr");
+
+      row.innerHTML = `
+
+        <td>
+          ${escapeHTML(
+            data.userEmail ||
+            data.email ||
+            data.userId ||
+            "Unknown"
+          )}
+        </td>
+
+        <td>
+          $${Number(data.amount || 0).toFixed(2)}
+        </td>
+
+        <td>
+          ${escapeHTML(
+            data.method ||
+            data.bankName ||
+            "—"
+          )}
+        </td>
+
+        <td>
+          ${escapeHTML(
+            data.accountNumber ||
+            data.account ||
+            "—"
+          )}
+        </td>
+
+        <td>
+
+          <span class="badge ${
+            status === "approved"
+            ? "badge-approved"
+            : status === "rejected"
+            ? "badge-rejected"
+            : "badge-pending"
+          }">
+
+            ${escapeHTML(status)}
+
+          </span>
+
+        </td>
+
+        <td>
+
+          ${
+            status === "pending"
+            ?
+            `
+            <div class="actions">
+
+              <button
+                class="btn btn-green"
+                data-withdraw-approve="${id}"
+              >
+                Approve
+              </button>
+
+              <button
+                class="btn btn-red"
+                data-withdraw-reject="${id}"
+              >
+                Reject
+              </button>
+
+            </div>
+            `
+            :
+            "No action"
+          }
+
+        </td>
+
+      `;
+
+      table.appendChild(row);
+
+    });
+
+
+    table
+    .querySelectorAll("[data-withdraw-approve]")
+    .forEach(button => {
+
+      button.onclick =
+        () => processWithdrawal(
+          button.dataset.withdrawApprove,
+          "approved"
+        );
+
+    });
+
+
+    table
+    .querySelectorAll("[data-withdraw-reject]")
+    .forEach(button => {
+
+      button.onclick =
+        () => processWithdrawal(
+          button.dataset.withdrawReject,
+          "rejected"
+        );
+
+    });
+
+  }
+  catch(error){
+
+    console.error(error);
+
+    table.innerHTML =
+      `<tr>
+        <td colspan="6">
+          Failed to load withdrawals.
+        </td>
+      </tr>`;
+
+  }
+
+};
+
+
+/* =========================================================
+   PROCESS WITHDRAWAL
+========================================================= */
+
+async function processWithdrawal(
+  withdrawalId,
+  newStatus
+){
+
+  try{
+
+    const withdrawalRef =
+      doc(db,"withdrawals",withdrawalId);
+
+    const withdrawalSnap =
+      await getDoc(withdrawalRef);
+
+    if(!withdrawalSnap.exists()){
+
+      alert("Withdrawal request not found.");
+      return;
+
+    }
+
+    const withdrawal =
+      withdrawalSnap.data();
+
+    if(
+      withdrawal.status &&
+      withdrawal.status !== "pending"
+    ){
+
+      alert("This request has already been processed.");
+      return;
+
+    }
+
+    const userId =
+      withdrawal.userId;
+
+    const amount =
+      Number(withdrawal.amount || 0);
+
+
+    /*
+      On approval, the amount is deducted.
+      The user balance is NOT changed on rejection.
+    */
+
+    if(
+      newStatus === "approved" &&
+      userId &&
+      amount > 0
+    ){
+
+      const userRef =
+        doc(db,"users",userId);
+
+      const userSnap =
+        await getDoc(userRef);
+
+      if(!userSnap.exists()){
+
+        alert("User profile not found.");
+        return;
+
+      }
+
+      const user =
+        userSnap.data();
+
+      const balance =
+        Number(user.balance || 0);
+
+      if(balance < amount){
+
+        alert(
+          "Insufficient user balance."
+        );
+
+        return;
+
+      }
+
+      await updateDoc(
+        userRef,
+        {
+          balance:
+            balance - amount,
+
+          updatedAt:
+            serverTimestamp()
+        }
+      );
+
+    }
+
+
+    await updateDoc(
+      withdrawalRef,
+      {
+        status:newStatus,
+        processedAt:serverTimestamp()
+      }
+    );
+
+
+    await loadWithdrawals();
+    await loadDashboard();
+
+    alert(
+      newStatus === "approved"
+      ? "Withdrawal approved successfully."
+      : "Withdrawal rejected successfully."
+    );
+
+  }
+  catch(error){
+
+    alert(
+      "Withdrawal processing failed: " +
+      firebaseError(error)
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   PURCHASE REQUESTS
+========================================================= */
+
+window.loadPurchaseRequests = async function(){
+  const table = document.getElementById("purchaseRequestsTable");
+  table.innerHTML = `<tr><td colspan="7">Loading purchase requests...</td></tr>`;
+  try{
+    const snap = await getDocs(collection(db,"purchases"));
+    if(snap.empty){
+      table.innerHTML = `<tr><td colspan="7">No purchase requests found.</td></tr>`;
+      return;
+    }
+    const rows=[];
+    snap.forEach(ds => rows.push({id:ds.id,...ds.data()}));
+    rows.sort((a,b)=>timestampValue(b.createdAt)-timestampValue(a.createdAt));
+    table.innerHTML="";
+    rows.forEach(data=>{
+      const id=data.id;
+      const status=String(data.status||"pending").toLowerCase();
+      const size=Number(data.accountSize||data.size||0);
+      const price=Number(data.price||0);
+      const row=document.createElement("tr");
+      row.innerHTML=`
+        <td>${escapeHTML(data.userEmail||data.email||data.userId||"Unknown")}</td>
+        <td>${escapeHTML(data.packageName||data.packageId||"Funded Account")}</td>
+        <td>$${size.toLocaleString()}</td>
+        <td>$${price.toFixed(2)}</td>
+        <td><span class="badge ${status==="approved"?"badge-approved":status==="rejected"?"badge-rejected":"badge-pending"}">${escapeHTML(status)}</span></td>
+        <td>${escapeHTML(formatAdminDate(data.createdAt))}</td>
+        <td>${status==="pending"?`<div class="actions">
+          <button class="btn btn-green" data-purchase-approve="${escapeHTML(id)}">Approve</button>
+          <button class="btn btn-red" data-purchase-reject="${escapeHTML(id)}">Reject</button>
+        </div>`:"No action"}</td>`;
+      table.appendChild(row);
+    });
+    table.querySelectorAll("[data-purchase-approve]").forEach(btn=>{
+      btn.onclick=()=>openPurchaseApprovalModal(btn.dataset.purchaseApprove);
+    });
+    table.querySelectorAll("[data-purchase-reject]").forEach(btn=>{
+      btn.onclick=()=>processPurchase(btn.dataset.purchaseReject,"rejected");
+    });
+  }catch(error){
+    console.error(error);
+    table.innerHTML=`<tr><td colspan="7">Failed to load purchase requests: ${escapeHTML(firebaseError(error))}</td></tr>`;
+  }
+};
+
+function timestampValue(timestamp){
+  if(!timestamp) return 0;
+  if(typeof timestamp.toMillis==="function") return timestamp.toMillis();
+  if(timestamp.seconds) return timestamp.seconds*1000;
+  return 0;
+}
+
+function formatAdminDate(timestamp){
+  const value=timestampValue(timestamp);
+  return value?new Date(value).toLocaleString():"-";
+}
+
+async function openPurchaseApprovalModal(purchaseId){
+  try{
+    const snap=await getDoc(doc(db,"purchases",purchaseId));
+    if(!snap.exists()){ alert("Purchase request not found."); return; }
+    const purchase=snap.data();
+    if((purchase.status||"pending")!=="pending"){
+      alert("This purchase request has already been processed.");
+      await loadPurchaseRequests();
+      return;
+    }
+    document.getElementById("approvePurchaseId").value=purchaseId;
+    document.getElementById("approveUserId").value=purchase.userId||"";
+    document.getElementById("approvePackageId").value=purchase.packageId||"";
+    document.getElementById("approvePackageName").value=purchase.packageName||"Funded Account";
+    document.getElementById("approveAccountSize").value=Number(purchase.accountSize||purchase.size||0);
+    document.getElementById("approveAccountId").value="";
+    document.getElementById("approveLogin").value="";
+    document.getElementById("approvePassword").value="";
+    document.getElementById("approveAccountStatus").value="active";
+    document.getElementById("purchaseApprovalInfo").textContent=
+      `User: ${purchase.userEmail||purchase.userId||"Unknown"} • Package: ${purchase.packageName||purchase.packageId||"Funded Account"} • Price: $${Number(purchase.price||0).toFixed(2)}`;
+    document.getElementById("purchaseApprovalModal").classList.remove("hidden");
+  }catch(error){
+    alert("Unable to open purchase request: "+firebaseError(error));
+  }
+}
+
+window.approvePurchase=async function(){
+  const button=document.getElementById("approvePurchaseBtn");
+  const purchaseId=document.getElementById("approvePurchaseId").value;
+  const userId=document.getElementById("approveUserId").value;
+  const packageId=document.getElementById("approvePackageId").value;
+  const packageName=document.getElementById("approvePackageName").value||"Funded Account";
+  const accountSize=Number(document.getElementById("approveAccountSize").value||0);
+  const accountId=document.getElementById("approveAccountId").value.trim();
+  const login=document.getElementById("approveLogin").value.trim();
+  const password=document.getElementById("approvePassword").value.trim();
+  const accountStatus=document.getElementById("approveAccountStatus").value||"active";
+
+  if(!purchaseId||!userId){ alert("Purchase or user information is missing."); return; }
+  if(!accountId||!login||!password){ alert("Account ID, Login and Password are required."); return; }
+
+  button.disabled=true;
+  button.textContent="Approving...";
+  try{
+    const purchaseRef=doc(db,"purchases",purchaseId);
+    const purchaseSnap=await getDoc(purchaseRef);
+    if(!purchaseSnap.exists()) throw new Error("Purchase request not found.");
+    const purchase=purchaseSnap.data();
+    if((purchase.status||"pending")!=="pending") throw new Error("This purchase request has already been processed.");
+
+    await addDoc(collection(db,"fundedAccounts"),{
+      userId:userId,
+      userEmail:purchase.userEmail||purchase.email||"",
+      purchaseId:purchaseId,
+      packageId:packageId,
+      packageName:packageName,
+      accountSize:accountSize,
+      accountId:accountId,
+      login:login,
+      username:login,
+      password:password,
+      status:accountStatus,
+      createdAt:serverTimestamp(),
+      deliveredAt:serverTimestamp()
+    });
+
+    await updateDoc(purchaseRef,{
+      status:"approved",
+      accountId:accountId,
+      login:login,
+      username:login,
+      processedAt:serverTimestamp(),
+      deliveredAt:serverTimestamp()
+    });
+
+    closeModal("purchaseApprovalModal");
+    await loadPurchaseRequests();
+    await loadAccounts();
+    await loadDashboard();
+    alert("Purchase approved. Account credentials delivered to the user.");
+  }catch(error){
+    console.error(error);
+    alert("Purchase approval failed: "+firebaseError(error));
+  }finally{
+    button.disabled=false;
+    button.textContent="Approve & Deliver Account";
+  }
+};
+
+async function processPurchase(purchaseId,newStatus){
+  if(newStatus==="rejected"&&!confirm("Reject this purchase request?")) return;
+  try{
+    const ref=doc(db,"purchases",purchaseId);
+    const snap=await getDoc(ref);
+    if(!snap.exists()){ alert("Purchase request not found."); return; }
+    const purchase=snap.data();
+    if((purchase.status||"pending")!=="pending"){
+      alert("This purchase request has already been processed.");
+      return;
+    }
+    await updateDoc(ref,{status:newStatus,processedAt:serverTimestamp()});
+    await loadPurchaseRequests();
+    await loadDashboard();
+    alert(newStatus==="rejected"?"Purchase request rejected.":"Purchase request updated.");
+  }catch(error){
+    alert("Purchase processing failed: "+firebaseError(error));
+  }
+}
+
+
+/* =========================================================
+   PACKAGES
+========================================================= */
+
+window.loadPackages = async function(){
+
+  const grid =
+    document.getElementById("packagesGrid");
+
+  grid.innerHTML =
+    `<div class="card">Loading packages...</div>`;
+
+  try{
+
+    const snap =
+      await getDocs(
+        collection(db,"packages")
+      );
+
+    if(snap.empty){
+
+      grid.innerHTML =
+        `<div class="card">
+          <h3>No Packages</h3>
+          <p class="muted">
+            Create your first funded package.
+          </p>
+        </div>`;
+
+      return;
+
+    }
+
+    grid.innerHTML = "";
+
+    snap.forEach(documentSnap => {
+
+      const data =
+        documentSnap.data();
+
+      const id =
+        documentSnap.id;
+
+      const card =
+        document.createElement("div");
+
+      card.className = "card";
+
+      card.innerHTML = `
+
+        <h3>
+          ${escapeHTML(
+            data.name ||
+            "Unnamed Package"
+          )}
+        </h3>
+
+        <p class="muted">
+          Account Size:
+          $${Number(data.accountSize || data.size || 0).toLocaleString()}
+        </p>
+
+        <p style="margin-top:8px;font-weight:900;font-size:22px">
+          $${Number(data.price || 0).toFixed(2)}
+        </p>
+
+        <p class="muted" style="margin-top:8px">
+          ${escapeHTML(
+            data.description || "No description"
+          )}
+        </p>
+
+        <div class="actions" style="margin-top:16px">
+
+          <button
+            class="btn btn-red"
+            data-package-delete="${id}"
+          >
+            Delete
+          </button>
+
+        </div>
+      `;
+
+      grid.appendChild(card);
+
+    });
+
+
+    grid
+    .querySelectorAll("[data-package-delete]")
+    .forEach(button => {
+
+      button.onclick =
+        () => deletePackage(
+          button.dataset.packageDelete
+        );
+
+    });
+
+  }
+  catch(error){
+
+    console.error(error);
+
+    grid.innerHTML =
+      `<div class="card">
+        Failed to load packages.
+      </div>`;
+
+  }
+
+};
+
+
+/* =========================================================
+   PACKAGE MODAL
+========================================================= */
+
+window.openPackageModal = function(){
+
+  document.getElementById("packageId")
+    .value = "";
+
+  document.getElementById("packageName")
+    .value = "";
+
+  document.getElementById("packageSize")
+    .value = "";
+
+  document.getElementById("packagePrice")
+    .value = "";
+
+  document.getElementById("packageDescription")
+    .value = "";
+
+  document
+    .getElementById("packageModal")
+    .classList.remove("hidden");
+
+};
+
+
+/* =========================================================
+   SAVE PACKAGE
+========================================================= */
+
+window.savePackage = async function(){
+
+  const name =
+    document
+    .getElementById("packageName")
+    .value
+    .trim();
+
+  const size =
+    Number(
+      document.getElementById("packageSize").value
+    );
+
+  const price =
+    Number(
+      document.getElementById("packagePrice").value
+    );
+
+  const description =
+    document
+    .getElementById("packageDescription")
+    .value
+    .trim();
+
+  if(!name){
+
+    alert("Package name is required.");
+    return;
+
+  }
+
+  if(size <= 0){
+
+    alert("Account size must be greater than zero.");
+    return;
+
+  }
+
+  if(price < 0){
+
+    alert("Price cannot be negative.");
+    return;
+
+  }
+
+  try{
+
+    await addDoc(
+      collection(db,"packages"),
+      {
+        name:name,
+        accountSize:size,
+        price:price,
+        description:description,
+        active:true,
+        createdAt:serverTimestamp()
+      }
+    );
+
+    closeModal("packageModal");
+
+    await loadPackages();
+
+    alert("Package created successfully.");
+
+  }
+  catch(error){
+
+    alert(
+      "Package creation failed: " +
+      firebaseError(error)
+    );
+
+  }
+
+};
+
+
+/* =========================================================
+   DELETE PACKAGE
+========================================================= */
+
+async function deletePackage(packageId){
+
+  if(
+    !confirm(
+      "Are you sure you want to delete this package?"
+    )
+  ){
+
+    return;
+
+  }
+
+  try{
+
+    await deleteDoc(
+      doc(db,"packages",packageId)
+    );
+
+    await loadPackages();
+
+  }
+  catch(error){
+
+    alert(
+      "Unable to delete package: " +
+      firebaseError(error)
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   FUNDED ACCOUNTS
+========================================================= */
+
+window.loadAccounts = async function(){
+
+  const table =
+    document.getElementById("accountsTable");
+
+  table.innerHTML =
+    `<tr><td colspan="6">Loading accounts...</td></tr>`;
+
+  try{
+
+    const snap =
+      await getDocs(
+        collection(db,"fundedAccounts")
+      );
+
+    if(snap.empty){
+
+      table.innerHTML =
+        `<tr>
+          <td colspan="6">
+            No funded accounts found.
+          </td>
+        </tr>`;
+
+      return;
+
+    }
+
+    table.innerHTML = "";
+
+    snap.forEach(documentSnap => {
+
+      const data =
+        documentSnap.data();
+
+      const row =
+        document.createElement("tr");
+
+      row.innerHTML = `
+
+        <td>
+          ${escapeHTML(
+            data.userId || "—"
+          )}
+        </td>
+
+        <td>
+          ${escapeHTML(
+            data.packageName ||
+            data.packageId ||
+            "—"
+          )}
+        </td>
+
+        <td>
+          ${escapeHTML(
+            data.accountId || "—"
+          )}
+        </td>
+
+        <td>
+          ${escapeHTML(
+            data.login ||
+            data.username ||
+            "—"
+          )}
+        </td>
+
+        <td>
+          ${escapeHTML(
+            data.password || "—"
+          )}
+        </td>
+
+        <td>
+
+          <span class="badge ${
+            data.status === "blocked"
+            ? "badge-blocked"
+            : "badge-active"
+          }">
+
+            ${escapeHTML(
+              data.status || "active"
+            )}
+
+          </span>
+
+        </td>
+
+      `;
+
+      table.appendChild(row);
+
+    });
+
+  }
+  catch(error){
+
+    console.error(error);
+
+    table.innerHTML =
+      `<tr>
+        <td colspan="6">
+          Failed to load funded accounts.
+        </td>
+      </tr>`;
+
+  }
+
+};
+
+
+/* =========================================================
+   PAYMENT SETTINGS
+========================================================= */
+
+window.loadSettings = async function(){
+
+  try{
+
+    const snap =
+      await getDoc(
+        doc(db,"settings","payment")
+      );
+
+    if(!snap.exists())
+      return;
+
+    const data =
+      snap.data();
+
+    document.getElementById("bkashNumber")
+      .value =
+      data.bkashNumber || "";
+
+    document.getElementById("nagadNumber")
+      .value =
+      data.nagadNumber || "";
+
+    document.getElementById("rocketNumber")
+      .value =
+      data.rocketNumber || "";
+
+    document.getElementById("upiId")
+      .value =
+      data.upiId || "";
+
+    document.getElementById("qrUrl")
+      .value =
+      data.qrUrl || "";
+
+  }
+  catch(error){
+
+    console.error(error);
+
+  }
+
+};
+
+
+/* =========================================================
+   SAVE PAYMENT SETTINGS
+========================================================= */
+
+window.saveSettings = async function(){
+
+  const button =
+    document.getElementById("saveSettingsBtn");
+
+  button.disabled = true;
+  button.textContent = "Saving...";
+
+  try{
+
+    await setDoc(
+      doc(db,"settings","payment"),
+      {
+        bkashNumber:
+          document.getElementById("bkashNumber").value.trim(),
+
+        nagadNumber:
+          document.getElementById("nagadNumber").value.trim(),
+
+        rocketNumber:
+          document.getElementById("rocketNumber").value.trim(),
+
+        upiId:
+          document.getElementById("upiId").value.trim(),
+
+        qrUrl:
+          document.getElementById("qrUrl").value.trim(),
+
+        updatedAt:
+          serverTimestamp()
+      },
+      {
+        merge:true
+      }
+    );
+
+    alert(
+      "Payment settings saved successfully."
+    );
+
+  }
+  catch(error){
+
+    alert(
+      "Unable to save payment settings: " +
+      firebaseError(error)
+    );
+
+  }
+  finally{
+
+    button.disabled = false;
+    button.textContent = "Save Payment Settings";
+
+  }
+
+};
+
+
+/* =========================================================
+   MODAL CLOSE
+========================================================= */
+
+window.closeModal = function(id){
+
+  document
+    .getElementById(id)
+    .classList.add("hidden");
+
+};
+
+
+/* =========================================================
+   MOBILE MENU
+========================================================= */
+
+document
+.getElementById("mobileMenu")
+.addEventListener(
+  "click",
+  () => {
+
+    document
+      .getElementById("sidebar")
+      .classList.toggle("open");
+
+  }
+);
+
+
+/* =========================================================
+   LOGOUT
+========================================================= */
+
+document
+.getElementById("sideLogout")
+.addEventListener(
+  "click",
+  async () => {
+
+    try{
+
+      await signOut(auth);
+
+    }
+    catch(error){
+
+      alert(
+        "Logout failed: " +
+        firebaseError(error)
+      );
+
+    }
+
+  }
+);
+
+
+/* =========================================================
+   ESCAPE HTML
+========================================================= */
+
+function escapeHTML(value){
+
+  return String(value ?? "")
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
+
+}
+
+</script>
+
+</body>
+</html>
